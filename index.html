@@ -731,14 +731,24 @@ addGrouped('ap', 'Apprem', appremGroups);
             }
         }
 
-        const ORDER_PAGE = 'order.html';
-        const ORDER_DETAIL_PAGE = 'order-detail.html';
+        const ORDER_JASEB_PAGE = 'ordersatu.html';   // Jaseb LPM & LPFP
+        const ORDER_DETAIL_PAGE = 'orderdua.html';   // Editing, Wording, Setup Acc
         const DETAIL_SECTIONS = ['Editing', 'Wording', 'Setup Acc'];
+        const ASK_SECTIONS = ['Nokos', 'Sewa Bot', 'Apprem'];   // langsung tanya stok via WhatsApp
         const ORDER_NEW_TAB = false;
 
         function goOrder(id) {
             const item = ITEMS[id];
-            const page = item && DETAIL_SECTIONS.includes(item.section) ? ORDER_DETAIL_PAGE : ORDER_PAGE;
+            if (!item) return;
+            if (ASK_SECTIONS.includes(item.section)) {
+                const text = `Min, ${item.label} ready gak min?`;
+                window.open(`https://wa.me/6285167971251?text=${encodeURIComponent(text)}`, '_blank');
+                return;
+            }
+            let page = null;
+            if (item.section.indexOf('Jaseb') === 0) page = ORDER_JASEB_PAGE;
+            else if (DETAIL_SECTIONS.includes(item.section)) page = ORDER_DETAIL_PAGE;
+            if (!page) return;
             const url = `${page}#${id}`;
             if (ORDER_NEW_TAB) {
                 window.open(url, '_blank');

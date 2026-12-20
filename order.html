@@ -2,400 +2,223 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Pesan - Trafalgar Store</title>
-    <meta name="claude:search" content="Halaman pemesanan pelanggan Trafalgar Store, toko jasa roleplayer. Pelanggan melihat item yang dipilih dari toko, mengisi nama, nomor WhatsApp, jumlah dan catatan, lalu mendapat kode pesanan dan pop up QRIS. Tanpa PIN atau login. Tampilan biru bersih seperti halaman toko.">
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-// catalog.js - data harga & daftar item (dipakai index.html dan order.html)
-
-const lpmPrices = {50:80, 100:130, 150:180, 200:230, 250:280, 300:330, 350:380, 400:430, 450:480, 500:530, 550:580, 600:630, 650:680, 700:730, 750:780, 800:830, 850:880, 900:930, 950:980, 1000:1030};
-
-const lpfpPrices = {50:100, 100:200, 150:350, 200:400, 250:500, 300:600, 350:700, 400:800, 450:900, 500:1000, 550:1100, 600:1200, 650:1300, 700:1400, 750:1500, 800:1600, 850:1700, 900:1800, 950:1900, 1000:2000};
-
-const editAccountGroups = [
-    { header: "- PROFILE", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
-    { header: "- MOODBOARD BASIC + HEADER", items: [{n: "3 SLIDE", p: "Rp6.000"}, {n: "6 SLIDE", p: "Rp10.000"}] },
-    { header: "- MOODBOARD DECO SIMPLE + HEADER", items: [{n: "3 SLIDE", p: "Rp10.000"}, {n: "6 SLIDE", p: "Rp14.000"}] },
-    { header: "- MOODBOARD DECO MEDIUM + HEADER", items: [{n: "3 SLIDE", p: "Rp14.000"}, {n: "6 SLIDE", p: "Rp18.000"}] },
-    { header: "- MOODBOARD DECO FULL + HEADER", items: [{n: "3 SLIDE", p: "Rp18.000"}, {n: "6 SLIDE", p: "Rp22.000"}] },
-    { header: "- LOVEBOARD DECO SIMPLE + HEADER", items: [{n: "3 SLIDE", p: "Rp10.000"}, {n: "6 SLIDE", p: "Rp14.000"}] },
-    { header: "- LOVEBOARD DECO MEDIUM + HEADER", items: [{n: "3 SLIDE", p: "Rp14.000"}, {n: "6 SLIDE", p: "Rp18.000"}] },
-    { header: "- LOVEBOARD DECO FULL + HEADER", items: [{n: "3 SLIDE", p: "Rp18.000"}, {n: "6 SLIDE", p: "Rp22.000"}] },
-];
-
-const editRandomGroups = [
-    { header: "- MANIPS", items: [{n: "SELCA", p: "Rp4.000"}, {n: "HALF BODY", p: "Rp7.000"}, {n: "FULL BODY", p: "Rp10.000"}, {n: "REALITIS", p: "Rp14.000"}, {n: "COMPLEX", p: "Rp17.000+"}] },
-    { header: "- SCRIBBLE", items: [{n: "SIMPLE", p: "Rp3.000"}, {n: "MEDIUM", p: "Rp6.000"}, {n: "FULL", p: "Rp9.000"}] }
-];
-
-const editCoupleGroups = [
-    { header: "- WALLPAPER COUPLE", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
-    { header: "- CYBER COUPLE", items: [{n: "SIMPLE", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "FULL", p: "Rp11.000"}] },
-    { header: "- POLAROID PHOTO", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
-    { header: "- CLOSE UP FOTBAR", items: [{n: "SIMPLE", p: "Rp4.000"}, {n: "MEDIUM", p: "Rp7.000"}, {n: "FULL", p: "Rp10.000"}] }
-];
-
-const editGroupGroups = [
-    { header: "- ID CARD", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
-    { header: "- TWINBON", items: [{n: "SIMPLE", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "FULL", p: "Rp11.000"}] },
-    { header: "- TWINBON BDAY", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
-    { header: "- TEMPLATE EVENT", items: [{n: "SIMPLE", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "FULL", p: "Rp11.000"}] },
-    { header: "- TEMPLATE BDAY", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
-    { header: "- TICKET DONE", items: [{n: "SIMPLE", p: "Rp4.000"}, {n: "MEDIUM", p: "Rp7.000"}, {n: "FULL", p: "Rp10.000"}] },
-    { header: "- SURAT HAK PATEN", items: [{n: "SIMPLE", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "FULL", p: "Rp11.000"}] },
-    { header: "- RAPORT", items: [{n: "SIMPLE", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "FULL", p: "Rp11.000"}] },
-    { header: "- SERTIFIKAT", items: [{n: "SIMPLE", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "FULL", p: "Rp11.000"}] },
-    { header: "- ARTIKEL NON-MATERI", items: [{n: "SIMPLE", p: "Rp4.000"}, {n: "MEDIUM", p: "Rp7.000"}, {n: "FULL", p: "Rp10.000"}] },
-    { header: "- ARTIKEL WITH-MATERI", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
-    { header: "- YEARBOOK", items: [{n: "SIMPLE", p: "Rp10.000"}, {n: "MEDIUM", p: "Rp13.000"}, {n: "FULL", p: "Rp16.000"}] }
-];
-
-const wordingGroups = [
-    { header: "— WORDING PACK BIASA [BIO + DN + LOC] —", items: [{n: "SHORT", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "LONG", p: "Rp13.000"}] },
-    { header: "— WORDING PACK COMPLETE [BIO + DN + LOC + TITLE KATALOG + FAKE IG] —", items: [{n: "SHORT", p: "Rp14.000"}, {n: "MEDIUM", p: "Rp17.000"}, {n: "LONG", p: "Rp20.000"}] },
-    { header: "— WORDING BIO —", items: [{n: "SHORT", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "LONG", p: "Rp11.000"}] },
-    { header: "— WORDING PFP —", items: [{n: "SHORT", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "LONG", p: "Rp11.000"}] },
-    { header: "— WORDING LOCATION —", items: [{n: "SHORT", p: "Rp3.000"}, {n: "MEDIUM", p: "Rp6.000"}, {n: "LONG", p: "Rp9.000"}] },
-    { header: "— WORDING DISPLAY NAME —", items: [{n: "SHORT", p: "Rp3.000"}, {n: "MEDIUM", p: "Rp6.000"}, {n: "LONG", p: "Rp9.000"}] },
-    { header: "— WORDING TITLE KATALOG —", items: [{n: "SHORT", p: "Rp4.000"}, {n: "MEDIUM", p: "Rp7.000"}, {n: "LONG", p: "Rp10.000"}] },
-    { header: "— WORDING LIST GROUP —", items: [{n: "SHORT", p: "Rp9.000"}, {n: "MEDIUM", p: "Rp11.000"}, {n: "LONG", p: "Rp14.000"}] },
-    { header: "— WORDING BIRTHDAY —", items: [{n: "SHORT", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "LONG", p: "Rp11.000"}] },
-    { header: "— WORDING UP-CHR —", items: [{n: "SHORT", p: "Rp4.000"}, {n: "MEDIUM", p: "Rp7.000"}, {n: "LONG", p: "Rp11.000"}] },
-    { header: "— WORDING HASHTAG —", items: [{n: "SHORT", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "LONG", p: "Rp11.000"}] },
-    { header: "— WORDING DESK GROUP —", items: [{n: "SHORT", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "LONG", p: "Rp13.000"}] },
-    { header: "— WORDING DESK KATALOG —", items: [{n: "SHORT", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "LONG", p: "Rp13.000"}] },
-    { header: "— WORDING FAKE IG —", items: [{n: "SHORT", p: "Rp3.000"}, {n: "MEDIUM", p: "Rp6.000"}, {n: "LONG", p: "Rp9.000"}] }
-];
-
-const setupPaketa = [
-    {n: "SHORT", p: "RP10.000"},
-    {n: "MEDIUM", p: "RP12.000"},
-    {n: "LONG", p: "RP15.000"}
-];
-
-const setupPaketb = [
-    {n: "SHORT", p: "RP12.000"},
-    {n: "MEDIUM", p: "RP14.000"},
-    {n: "LONG", p: "RP17.000"}
-];
-
-const setupPaketc = [
-    {n: "SHORT", p: "RP15.000"},
-    {n: "MEDIUM", p: "RP18.000"},
-    {n: "LONG", p: "RP21.000"}
-];
-
-const setupBirthday = [
-    {n: "SHORT", p: "RP12.000"},
-    {n: "MEDIUM", p: "RP15.000"},
-    {n: "LONG", p: "RP18.000"}
-];
-
-const nokosData = [
-    {n: "NOKOS WHATSAPP", p: "Rp6.000"},
-    {n: "NOKOS TELEGRAM", p: "Rp3.500"},
-    {n: "NOKOS TIKTOK", p: "Rp1.300"},
-    {n: "NOKOS X", p: "Rp1.300"},
-    {n: "NOKOS SHOPEE", p: "Rp2.500"},
-    {n: "NOKOS TOKOPEDIA", p: "Rp2.500"},
-    {n: "NOKOS GOJEK", p: "Rp2.300"}
-];
-
-const sewaBotReguler = [
-    {n: "1 HARI", p: "Rp1.000"},
-    {n: "7 HARI", p: "Rp2.000"},
-    {n: "1 BULAN", p: "Rp5.000"},
-    {n: "3 BULAN", p: "Rp7.000"},
-    {n: "6 BULAN", p: "Rp12.000"},
-    {n: "PERMANEN", p: "Rp15.000"}
-];
-
-const sewaBotPremUser = [
-    {n: "1 HARI", p: "Rp2.000"},
-    {n: "7 HARI", p: "Rp4.000"},
-    {n: "1 BULAN", p: "Rp7.000"},
-    {n: "3 BULAN", p: "Rp10.000"},
-    {n: "6 BULAN", p: "Rp15.000"},
-    {n: "PERMANEN", p: "Rp20.000"}
-];
-
-const sewaBotPremGroup = [
-    {n: "1 HARI", p: "Rp3.000"},
-    {n: "7 HARI", p: "Rp6.000"},
-    {n: "1 BULAN", p: "Rp10.000"},
-    {n: "3 BULAN", p: "Rp13.000"},
-    {n: "6 BULAN", p: "Rp18.000"},
-    {n: "PERMANEN", p: "Rp22.000"}
-];
-
-const appremGroups = [
-    { header: "AM (ALIGHT MOTION)", items: [{n: "1THN ANDRO", p: "Rp6.000"}, {n: "1THN IOS", p: "Rp8.000"}] },
-    { header: "APPLE MUSIC", items: [{n: "1B IOS", p: "Rp4.500"}, {n: "1B ANDRO", p: "Rp7.000"}] },
-    { header: "BSTATION", items: [{n: "1B PRIV", p: "Rp26.000"}] },
-    { header: "CANVA", items: [{n: "1B MEM", p: "Rp300"}, {n: "1B OWN", p: "Rp7.000"}] },
-    { header: "CAPCUT", items: [{n: "7H SHAR", p: "Rp5.000"}, {n: "1B SHAR", p: "Rp26.000"}, {n: "7H PRIV", p: "Rp5.000"}, {n: "1B PRIV", p: "Rp28.000"}] },
-    { header: "CHATGPT", items: [{n: "14H SHAR", p: "Rp31.000"}, {n: "1B SHAR", p: "Rp61.000"}] },
-    { header: "DISNEY+", items: [{n: "1P2U", p: "Rp16.000"}, {n: "1P1U", p: "Rp31.000"}] },
-    { header: "DUOLINGGO", items: [{n: "7H", p: "Rp4.000"}, {n: "1B", p: "Rp9.000"}] },
-    { header: "FIZZO", items: [{n: "1B", p: "Rp6.000"}] },
-    { header: "GEMINI", items: [{n: "6B LINK", p: "Rp16.000"}] },
-    { header: "HBO", items: [{n: "1P2U", p: "Rp14.000"}, {n: "1P1U", p: "Rp26.000"}, {n: "1B PRIV", p: "Rp61.000"}] },
-    { header: "IBIS PAINT", items: [{n: "1B SHAR", p: "Rp6.000"}, {n: "1B PRIV", p: "Rp12.000"}] },
-    { header: "IQIYI", items: [{n: "1B SHAR", p: "Rp8.000"}, {n: "1B PRIV", p: "Rp31.000"}] },
-    { header: "LOKLOK", items: [{n: "1B SHAR", p: "Rp16.000"}, {n: "1B PRIV", p: "Rp31.000"}] },
-    { header: "MEITU", items: [{n: "14H", p: "Rp6.000"}, {n: "1B", p: "Rp28.000"}] },
-    { header: "PICSART", items: [{n: "7H SHAR", p: "Rp4.000"}, {n: "1B SHAR", p: "Rp8.000"}, {n: "7H PRIV", p: "Rp5.500"}, {n: "1B PRIV", p: "Rp35.000"}] },
-    { header: "PRIME", items: [{n: "7H SHAR", p: "Rp3.350"}, {n: "7H PRIV", p: "Rp6.000"}, {n: "1B", p: "Rp51.000"}] },
-    { header: "SCRIBD", items: [{n: "1B PRIVE", p: "Rp21.000"}] },
-    { header: "SPOTIFY", items: [{n: "1B INPLAN", p: "Rp16.000"}, {n: "1B FAMPLAN", p: "Rp20.000"}] },
-    { header: "VIDEO", items: [{n: "1B SHAR PLAT", p: "Rp19.000"}, {n: "1B PRIV PLAT", p: "Rp28.000"}, {n: "1B MOBILE", p: "Rp23.700"}, {n: "2B TV PLAT", p: "Rp21.000"}] },
-    { header: "VIU", items: [{n: "1H", p: "Rp200"}, {n: "1B", p: "Rp600"}, {n: "3B", p: "Rp2.000"}, {n: "10 AKUN", p: "Rp4.000"}, {n: "LIFETIME", p: "Rp4.500"}] },
-    { header: "VISION+", items: [{n: "SHARING", p: "Rp15.000"}, {n: "PRIVATE", p: "Rp24.000"}] },
-    { header: "WATTPAD", items: [{n: "7H SHAR", p: "Rp5.000"}] },
-    { header: "WETV", items: [{n: "6U SHAR", p: "Rp6.000"}, {n: "1B SHAR", p: "Rp18.000"}, {n: "1B PRIV", p: "Rp25.000"}] },
-    { header: "WINK", items: [{n: "7H", p: "Rp5.000"}, {n: "14H", p: "Rp6.000"}, {n: "1B", p: "Rp25.000"}] },
-    { header: "YOUKU", items: [{n: "1B SHAR", p: "Rp6.000"}, {n: "1B PRIV", p: "Rp24.500"}] },
-    { header: "YOUTUBE", items: [{n: "1B", p: "Rp3.000"}] },
-    { header: "ZOOM", items: [{n: "7H", p: "Rp4.500"}, {n: "14H", p: "Rp5.000"}, {n: "1B", p: "Rp6.000"}] }
-];
-
-// ---- Daftar item datar dengan id unik (dipakai untuk link ke halaman pesan) ----
-const ITEMS = {};
-const parseAmount = (p) => parseInt(String(p).replace(/[^0-9]/g, ''), 10) || 0;
-const cleanHeader = (h) => h.replace(/^[-—\s]+|[-—\s]+$/g, '');
-const fmtRp = (n) => 'Rp' + n.toLocaleString('id-ID');
-
-function addItem(id, section, label, price) {
-    const item = { id, section, label, price, amount: parseAmount(price), approx: /\+\s*$/.test(price) };
-    ITEMS[id] = item;
-    return item;
-}
-function addGrouped(prefix, section, groups) {
-    groups.forEach((g, gi) => g.items.forEach((it, ii) => {
-        it.id = `${prefix}-${gi}-${ii}`;
-        addItem(it.id, section, `${cleanHeader(g.header)} — ${it.n}`, it.p);
-    }));
-}
-function addFlat(prefix, section, arr, labelFn) {
-    arr.forEach((it, i) => {
-        it.id = `${prefix}-${i}`;
-        addItem(it.id, section, labelFn(it), it.p);
-    });
-}
-
-const lpmList = Object.entries(lpmPrices).map(([n, p]) => addItem(`lpm-${n}`, 'Jaseb LPM', `${n} LPM`, fmtRp(p)));
-const lpfpList = Object.entries(lpfpPrices).map(([n, p]) => addItem(`lpfp-${n}`, 'Jaseb LPFP', `${n} LPFP`, fmtRp(p)));
-addGrouped('ea', 'Editing', editAccountGroups);
-addGrouped('er', 'Editing', editRandomGroups);
-addGrouped('ec', 'Editing', editCoupleGroups);
-addGrouped('eg', 'Editing', editGroupGroups);
-addGrouped('wd', 'Wording', wordingGroups);
-addFlat('sa', 'Setup Acc', setupPaketa, i => `Setup Paket A (${i.n})`);
-addFlat('sb', 'Setup Acc', setupPaketb, i => `Setup Paket B (${i.n})`);
-addFlat('sc', 'Setup Acc', setupPaketc, i => `Setup Paket C (${i.n})`);
-addFlat('sbd', 'Setup Acc', setupBirthday, i => `Birthday Pack (${i.n})`);
-addFlat('nk', 'Nokos', nokosData, i => i.n);
-addFlat('sbr', 'Sewa Bot', sewaBotReguler, i => `Sewa Bot Reguler ${i.n}`);
-addFlat('sbu', 'Sewa Bot', sewaBotPremUser, i => `Sewa Bot Premium Personal ${i.n}`);
-addFlat('sbg', 'Sewa Bot', sewaBotPremGroup, i => `Sewa Bot Premium Grup ${i.n}`);
-addGrouped('ap', 'Apprem', appremGroups);
-
-</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trafalgar Store - Pemesanan Otomatis Jaseb</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f4f7ff 0%, #ffffff 50%, #eef2ff 100%);
+            min-height: 100vh;
+        }
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #2563eb;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #2563eb;
+        }
+        .toggle-checkbox:disabled + .toggle-label {
+            opacity: 0.8;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 <body class="text-slate-800 antialiased">
-    <header class="bg-slate-900 text-white sticky top-0 z-50 border-b border-slate-800 shadow-lg">
-        <div class="max-w-xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
-            <div>
-                <h1 class="text-base font-extrabold tracking-wide">TRAFALGAR STORE</h1>
-                <p class="text-[11px] text-blue-300 font-medium">Halaman Pemesanan</p>
-            </div>
-            <a id="back-link" href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold">← Toko</a>
-        </div>
-    </header>
 
-    <main class="max-w-xl mx-auto px-4 py-6 pb-16">
+    <!-- Custom Notification / Toast Box (Pengganti alert) -->
+    <div id="toast-container" class="fixed top-5 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-        <!-- FORM -->
-        <section id="view-form" class="hidden space-y-4">
-            <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-5 rounded-3xl shadow-lg">
-                <p id="item-section" class="text-[11px] font-bold uppercase tracking-wider text-blue-300"></p>
-                <h2 id="item-label" class="text-lg font-black mt-1 leading-snug"></h2>
-                <p id="item-price" class="text-sm font-bold text-blue-200 mt-1"></p>
+    <!-- MAIN CONTENT -->
+    <main class="max-w-4xl mx-auto px-4 py-8">
+
+        <!-- HALAMAN PEMESANAN OTOMATIS (DETAIL PESANAN) -->
+        <section id="view-order" class="space-y-5">
+            <!-- Tombol Lihat Menu Lainnya (Langsung ke Beranda) -->
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Lihat Menu Lainnya
+                </a>
             </div>
 
-            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Nama Pemesan</label>
-                    <input id="f-nama" type="text" placeholder="Nama kamu" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Nomor WhatsApp</label>
-                    <input id="f-wa" type="tel" inputmode="numeric" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Jumlah</label>
-                    <input id="f-qty" type="number" value="1" min="1" max="99" oninput="updateTotal()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-extrabold focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Catatan / Request (opsional)</label>
-                    <textarea id="f-note" rows="4" placeholder="Tulis detail pesananmu: link inspirasi, nama list, tema, dan lain-lain" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-500 resize-y"></textarea>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white flex items-center justify-between">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- 1. Header Detail Pesanan -->
+                <div class="bg-slate-50 border-b border-slate-200 px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Estimasi Total</p>
-                        <p id="total-note" class="hidden text-[11px] text-indigo-200 mt-0.5">Harga final dikonfirmasi admin</p>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Jaseb - Detail Pesanan</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Lengkapi formulir di bawah ini sesuai kebutuhan penyebaran Anda.</p>
                     </div>
-                    <div id="total" class="text-xl font-black"></div>
+                    <span id="badge-paket-terpilih" class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1.5 rounded-full border border-blue-200">
+                        50 LPM (Rp80)
+                    </span>
                 </div>
 
-                <p id="form-error" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
-
-                <button type="button" onclick="submitOrder()" class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-md transition">Buat Pesanan</button>
-                <p class="text-[11px] text-slate-400 text-center">Tidak perlu login atau PIN.</p>
-            </div>
-        </section>
-
-        <!-- FORM JASEB (DETAIL LIST) -->
-        <section id="view-jaseb" class="hidden space-y-4">
-            <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-5 rounded-3xl shadow-lg">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-blue-300">Jaseb · Detail List</p>
-                <h2 id="j-item" class="text-lg font-black mt-1 leading-snug"></h2>
-                <p id="j-item-sub" class="text-xs font-semibold text-blue-200 mt-1"></p>
-            </div>
-
-            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-5">
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Nama List <span class="text-rose-500">*</span></label>
-                    <input id="j-nama" type="text" placeholder="Contoh: Trafstore" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Nomor WhatsApp <span class="text-rose-500">*</span></label>
-                    <input id="j-wa" type="tel" inputmode="numeric" placeholder="Contoh: 08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
-                </div>
-
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Jenis</label>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <button type="button" id="j-btn-lpm" onclick="jSetJenis('LPM')" class="py-3 rounded-2xl font-extrabold text-sm transition-all">LPM</button>
-                        <button type="button" id="j-btn-lpfp" onclick="jSetJenis('LPFP')" class="py-3 rounded-2xl font-extrabold text-sm transition-all">LPFP</button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
+                <form id="order-form" class="p-5 sm:p-6 space-y-6" onsubmit="handlePaymentSubmit(event)">
+                    
+                    <!-- 2. Nama List -->
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-500 mb-1">Berapa Hari (maks 7)</label>
-                        <input id="j-hari" type="number" value="1" min="1" max="7" oninput="jRecalc()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-extrabold focus:outline-none focus:border-blue-500">
-                        <p id="j-hari-err" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
+                        <label for="nama-list" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Nama list <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="nama-list" required placeholder="Contoh: Trafstore"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition text-sm">
                     </div>
+
+                    <!-- 3. Nomor -->
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-500 mb-1">Berapa Sesi / Hari (maks 3)</label>
-                        <input id="j-sesi" type="number" value="1" min="1" max="3" oninput="jOnSesi()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-extrabold focus:outline-none focus:border-blue-500">
-                        <p id="j-sesi-err" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
+                        <label for="nomor-wa" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Nomor <span class="text-red-500">*</span>
+                        </label>
+                        <input type="tel" id="nomor-wa" required placeholder="Contoh: 08xxxx" pattern="[0-9]{9,15}"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition text-sm">
+                        <p class="text-[11px] text-slate-400 mt-1">Masukkan nomor WhatsApp aktif untuk konfirmasi.</p>
                     </div>
-                </div>
 
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                        <label class="block text-[11px] font-bold text-slate-500">Jam Mulai &amp; Jam Selesai (09.00 - 23.00)</label>
+                    <!-- 4. Jenis Penyebaran -->
+                    <div>
+                        <label for="jenis-penyebaran" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Jenis penyebaran
+                        </label>
+                        <select id="jenis-penyebaran" onchange="onTypeChange()"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition text-sm font-medium">
+                            <option value="LPM">LPM</option>
+                            <option value="LPFP">LPFP</option>
+                        </select>
+                        <p class="text-[11px] text-blue-600 mt-1 flex items-center gap-1">
+                            <i class="fa-solid fa-check-circle"></i> Otomatis terpilih sesuai paket yang Anda tap dari menu.
+                        </p>
                     </div>
-                    <p class="text-[11px] text-slate-400">Minimal 1 jam. Durasi 1 sampai 2 jam otomatis terhitung Inrush.</p>
-                    <div id="j-times" class="space-y-2"></div>
-                </div>
 
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-                    <p class="text-xs font-bold text-slate-300">Fitur Tambahan (Add-on)</p>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-800/70 border border-slate-700 cursor-pointer">
-                            <div class="min-w-0"><p class="text-sm font-bold text-white">Foto (Berfoto)</p><p id="ad-foto-sub" class="text-[11px] text-indigo-300"></p></div>
-                            <input type="checkbox" id="ad-foto" class="peer sr-only" onchange="jRecalc()">
-                            <span class="flex-shrink-0 w-11 h-6 rounded-full bg-slate-600 peer-checked:bg-indigo-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-5"></span>
-                        </label>
-                        <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-800/70 border border-slate-700 cursor-pointer">
-                            <div class="min-w-0"><p class="text-sm font-bold text-white">Record</p><p id="ad-record-sub" class="text-[11px] text-indigo-300"></p></div>
-                            <input type="checkbox" id="ad-record" class="peer sr-only" onchange="jRecalc()">
-                            <span class="flex-shrink-0 w-11 h-6 rounded-full bg-slate-600 peer-checked:bg-indigo-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-5"></span>
-                        </label>
-                        <label class="col-span-2 flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-                            <div class="min-w-0"><p class="text-sm font-bold text-white">Inrush</p><p id="ad-inrush-sub" class="text-[11px] text-indigo-300"></p></div>
-                            <input type="checkbox" id="ad-inrush" class="peer sr-only" disabled>
-                            <span class="flex-shrink-0 w-11 h-6 rounded-full bg-slate-600 peer-checked:bg-indigo-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-5"></span>
-                        </label>
-                        <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-800/70 border border-slate-700 cursor-pointer">
-                            <div class="min-w-0"><p class="text-sm font-bold text-white">Store</p><p id="ad-store-sub" class="text-[11px] text-indigo-300"></p></div>
-                            <input type="checkbox" id="ad-store" class="peer sr-only" onchange="jRecalc()">
-                            <span class="flex-shrink-0 w-11 h-6 rounded-full bg-slate-600 peer-checked:bg-indigo-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-5"></span>
-                        </label>
-                        <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-800/70 border border-slate-700 cursor-pointer">
-                            <div class="min-w-0"><p class="text-sm font-bold text-white">Bervideo</p><p id="ad-bervideo-sub" class="text-[11px] text-indigo-300"></p></div>
-                            <input type="checkbox" id="ad-bervideo" class="peer sr-only" onchange="jRecalc()">
-                            <span class="flex-shrink-0 w-11 h-6 rounded-full bg-slate-600 peer-checked:bg-indigo-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-5"></span>
-                        </label>
-                        <label class="col-span-2 flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-800/70 border border-slate-700 cursor-pointer">
-                            <div class="min-w-0"><p class="text-sm font-bold text-white">Fee 1821+</p><p id="ad-fee1821-sub" class="text-[11px] text-indigo-300"></p></div>
-                            <input type="checkbox" id="ad-fee1821" class="peer sr-only" onchange="jRecalc()">
-                            <span class="flex-shrink-0 w-11 h-6 rounded-full bg-slate-600 peer-checked:bg-indigo-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-5"></span>
-                        </label>
+                    <!-- Grid Hari & Sesi -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- 5. Hari (max 7 hari) -->
+                        <div>
+                            <label for="jumlah-hari" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Hari <span class="text-xs font-normal text-slate-500">(max 7 hari)</span>
+                            </label>
+                            <input type="number" id="jumlah-hari" min="1" max="7" value="1" required oninput="validateAndCalculate()"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition text-sm font-semibold">
+                        </div>
+
+                        <!-- 6. Sesi (max 3 sesi) -->
+                        <div>
+                            <label for="jumlah-sesi" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Sesi <span class="text-xs font-normal text-slate-500">(max 3 sesi)</span>
+                            </label>
+                            <input type="number" id="jumlah-sesi" min="1" max="3" value="1" required oninput="renderSessionInputs(); validateAndCalculate();"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition text-sm font-semibold">
+                        </div>
                     </div>
-                </div>
 
-                <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Estimasi Harga Total</p>
-                        <p id="j-summary" class="text-xs text-indigo-200 mt-0.5"></p>
+                    <!-- 7. Jam Mulai & Selesai (Dinamis sesuai jumlah Sesi) -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="block text-sm font-semibold text-slate-800">
+                                Jam mulai & selesai
+                            </label>
+                            <span class="text-[11px] bg-white border border-slate-200 px-2.5 py-1 rounded-lg text-slate-600 font-medium">
+                                Operasional: 09.00 - 23.00 WIB
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500">
+                            Minimal durasi <strong>60 menit</strong>. Jika durasi <strong>≤ 2 jam (120 menit)</strong>, fitur <strong>Inrush</strong> akan otomatis aktif dan terkunci.
+                        </p>
+
+                        <!-- Container Input Jam Sesi -->
+                        <div id="sessions-container" class="space-y-3 pt-1">
+                            <!-- Diisi via JavaScript -->
+                        </div>
+
+                        <!-- Pesan Error Validasi Jam -->
+                        <div id="time-error-box" class="hidden bg-red-50 border border-red-200 text-red-700 px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-start gap-2">
+                            <i class="fa-solid fa-triangle-exclamation mt-0.5 text-red-500"></i>
+                            <span id="time-error-text"></span>
+                        </div>
+
+                        <!-- Status Inrush Otomatis -->
+                        <div id="inrush-box" class="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-bold text-slate-800">Mode Inrush <span class="text-xs font-semibold text-red-600">(+Rp100)</span></span>
+                                    <span id="inrush-badge" class="hidden text-[10px] font-bold uppercase tracking-wider bg-red-100 text-red-600 px-2 py-0.5 rounded-full">
+                                        Wajib (≤ 2 Jam)
+                                    </span>
+                                </div>
+                                <p class="text-[11px] text-slate-500">Otomatis hidup & terkunci jika ada sesi berdurasi 60 - 120 menit.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="toggle-inrush" class="sr-only peer" onchange="calculateTotal()">
+                                <div id="inrush-slider" class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:bg-red-600 peer-disabled:opacity-70 peer-disabled:cursor-not-allowed after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                            </label>
+                        </div>
                     </div>
-                    <div id="j-total" class="text-xl font-black flex-shrink-0"></div>
-                </div>
 
-                <p id="j-error" class="hidden whitespace-pre-line text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
-                <button type="button" onclick="submitJaseb()" class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-md transition">Buat Pesanan</button>
-                <p class="text-[11px] text-slate-400 text-center">Tidak perlu login atau PIN.</p>
+                    <!-- 8. Fitur Tambahan -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-3">
+                            Fitur tambahan <span class="text-xs font-normal text-slate-500">(opsional, bisa on/off)</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="addons-container">
+                            <!-- Diisi via JS -->
+                        </div>
+                    </div>
+
+                    <!-- 9. Estimasi Harga Total -->
+                    <div class="bg-white border-2 border-slate-900 text-slate-900 rounded-2xl p-5 shadow-sm">
+                        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 border-b border-slate-200 pb-2">
+                            Estimasi Harga Total
+                        </h3>
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                            <!-- Kiri: Detail semua pesanan -->
+                            <div id="order-summary-details" class="text-xs sm:text-sm text-slate-600 space-y-1.5 flex-1">
+                                <!-- Diisi otomatis via JS -->
+                            </div>
+                            <!-- Kanan: Total Pembayaran -->
+                            <div class="sm:text-right border-t sm:border-t-0 border-slate-200 pt-3 sm:pt-0 shrink-0">
+                                <p class="text-[11px] text-slate-500 uppercase tracking-wider font-medium">Total Pembayaran</p>
+                                <p id="total-price-display" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">
+                                    Rp80
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 10. Button Pembayaran -->
+                    <button type="submit" id="btn-submit-payment"
+                        class="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-200 transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-slate-400 disabled:shadow-none">
+                        <span>Lanjut ke pembayaran</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
             </div>
         </section>
 
-        <!-- ITEM TIDAK DITEMUKAN -->
-        <section id="view-missing" class="hidden bg-white p-6 rounded-3xl border border-slate-200 shadow-sm text-center space-y-3">
-            <p class="text-3xl">🛍️</p>
-            <h2 class="text-base font-extrabold">Belum ada item yang dipilih</h2>
-            <p class="text-xs text-slate-500">Pilih dulu item yang mau dipesan dari halaman toko.</p>
-            <a id="missing-back" href="index.html" class="inline-block px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Ke Halaman Toko</a>
-        </section>
-
-        <!-- SUKSES -->
-        <section id="view-done" class="hidden bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-            <div class="text-center space-y-1">
-                <p class="text-3xl">✅</p>
-                <h2 class="text-base font-extrabold">Pesanan Tercatat</h2>
-                <p class="text-xs text-slate-500">Simpan kode pesananmu</p>
-                <p id="done-code" class="text-2xl font-black tracking-widest text-blue-600"></p>
-            </div>
-            <div id="done-summary" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 font-medium"></div>
-            <p class="text-xs text-amber-800 font-semibold bg-amber-50 border border-amber-200 p-3 rounded-xl">Jangan bayar dulu, tunggu jawaban admin ya.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button type="button" onclick="openPay()" class="py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition">Lihat QRIS &amp; Total</button>
-                <button type="button" onclick="contactAdmin()" class="py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs transition">Hubungi Admin (WhatsApp)</button>
-                <a id="done-back" href="index.html" class="sm:col-span-2 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs text-center border border-slate-200 transition">Pesan Item Lain</a>
-            </div>
-        </section>
     </main>
 
-    <!-- POP UP PEMBAYARAN -->
-    <div id="pay-modal" class="hidden fixed inset-0 z-[100] items-end sm:items-center justify-center p-3 bg-slate-900/70 backdrop-blur-sm">
+    <!-- Floating WhatsApp Icon -->
+    <a href="#" onclick="showToast('Fitur hubungi admin WhatsApp siap dihubungkan!', 'info'); return false;"
+       class="fixed bottom-5 right-5 w-12 h-12 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-lg flex items-center justify-center text-2xl transition transform hover:scale-105 z-30">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- POP UP PEMBAYARAN QRIS & KIRIM WA (Diambil dari kode lama, style disesuaikan) -->
+    <div id="pay-modal" class="hidden fixed inset-0 z-50 items-end sm:items-center justify-center p-3 bg-slate-900/70 backdrop-blur-sm">
         <div class="bg-white w-full max-w-sm max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl p-5 space-y-4">
             <div class="text-center space-y-1">
                 <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kode Pesanan</p>
                 <p id="pay-code" class="text-xl font-black tracking-widest text-blue-600"></p>
             </div>
 
-            <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-center">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Total Pembayaran</p>
-                <p id="pay-total" class="text-2xl font-black mt-0.5"></p>
-                <p id="pay-approx" class="hidden text-[11px] text-indigo-200 mt-0.5">Harga final dikonfirmasi admin</p>
+            <div class="p-4 rounded-2xl bg-white border-2 border-slate-900 text-slate-900 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Pembayaran</p>
+                <p id="pay-total" class="text-2xl font-black mt-0.5 text-slate-900"></p>
             </div>
 
             <div class="text-center space-y-2">
@@ -410,15 +233,21 @@ addGrouped('ap', 'Apprem', appremGroups);
                 <li>Klik tombol di bawah, lalu kirim <b>list</b> dan <b>bukti transfer</b> ke admin.</li>
             </ol>
 
-            <button type="button" onclick="contactAdmin()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-md transition">Hubungi Admin (Kirim List &amp; Bukti TF)</button>
-            <button type="button" onclick="closePay()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs border border-slate-200 transition">Tutup</button>
+            <button type="button" onclick="contactAdmin()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Hubungi Admin (Kirim List &amp; Bukti TF)</span>
+            </button>
+            <button type="button" onclick="closePay()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs border border-slate-200 transition">
+                Tutup
+            </button>
         </div>
     </div>
 
+    <!-- Firebase SDK (Diambil dari kode lama) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script>
-        // ISI dengan firebaseConfig dari Firebase Console (Project settings > Your apps)
+        // Konfigurasi Firebase dari kode lama
         const firebaseConfig = {
             apiKey: "AIzaSyBDuAd5zooBl9FJJvE3q88RQyAX_c5oPNQ",
             authDomain: "trafstore.firebaseapp.com",
@@ -434,53 +263,279 @@ addGrouped('ap', 'Apprem', appremGroups);
                 cloudDb = firebase.firestore();
             }
         } catch (e) { console.error('Firebase gagal dimulai', e); }
-    </script>
-    <script>
-        const STORE_URL = 'index.html';
+
         const ADMIN_WA = '6285167971251';
         const QRIS_SRC = 'https://i.pinimg.com/736x/d4/3a/3a/d43a3a170ccf3a00f90555efd9d9fb73.jpg';
-        const $ = (id) => document.getElementById(id);
-        let current = null;
+
+        // Data Harga Khusus Jaseb (Menu selain Jaseb sudah dihapus)
+        const lpmPrices = {50:80, 100:130, 150:180, 200:230, 250:280, 300:330, 350:380, 400:430, 450:480, 500:530, 550:580, 600:630, 650:680, 700:730, 750:780, 800:830, 850:880, 900:930, 950:980, 1000:1030};
+        const lpfpPrices = {50:100, 100:200, 150:350, 200:400, 250:500, 300:600, 350:700, 400:800, 450:900, 500:1000, 550:1100, 600:1200, 650:1300, 700:1400, 750:1500, 800:1600, 850:1700, 900:1800, 950:1900, 1000:2000};
+
         let lastOrder = null;
+        let currentGrandTotal = 80;
 
-        function show(view) {
-            ['form', 'jaseb', 'missing', 'done'].forEach(v => $('view-' + v).classList.toggle('hidden', v !== view));
+        // Data Fitur Tambahan
+        const addonsData = [
+            { id: "foto", label: "Foto", price: 50, icon: "fa-image" },
+            { id: "video", label: "Video", price: 100, icon: "fa-video" },
+            { id: "store", label: "Store", price: 100, icon: "fa-store" },
+            { id: "list1821", label: "List 1821+", price: 100, icon: "fa-list-check" },
+            { id: "record", label: "Record", price: 100, icon: "fa-microphone" }
+        ];
+
+        // State Pesanan Aktif (Default: 50 LPM - Rp80)
+        let selectedPackage = {
+            type: "LPM",
+            name: "50 LPM",
+            price: 80
+        };
+        let isTimeValid = true;
+        let isInrushLocked = false;
+        let inrushSessionCount = 0;
+
+        // Format Rupiah
+        function formatRp(num) {
+            return "Rp" + num.toLocaleString("id-ID");
         }
 
-        function getQty() {
-            let q = parseInt($('f-qty').value, 10);
-            if (isNaN(q) || q < 1) q = 1;
-            if (q > 99) q = 99;
-            return q;
+        // Notifikasi Toast (pengganti alert)
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            const bgClass = type === "error" ? "bg-red-600 text-white" : (type === "info" ? "bg-slate-800 text-white" : "bg-emerald-600 text-white");
+            const iconClass = type === "error" ? "fa-circle-xmark" : (type === "info" ? "fa-circle-info" : "fa-circle-check");
+            
+            toast.className = `${bgClass} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 pointer-events-auto transform transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
         }
 
-        function updateTotal() {
-            if (!current) return;
-            $('total').textContent = fmtRp(current.amount * getQty()) + (current.approx ? '+' : '');
-            $('total-note').classList.toggle('hidden', !current.approx);
+        // Render Fitur Tambahan
+        function renderAddons() {
+            const container = document.getElementById("addons-container");
+            container.innerHTML = addonsData.map(addon => `
+                <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-white hover:border-blue-300 transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-sm">
+                            <i class="fa-solid ${addon.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-slate-800">${addon.label}</div>
+                            <div class="text-xs font-medium text-blue-600">+${formatRp(addon.price)}</div>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="addon-${addon.id}" data-price="${addon.price}" data-label="${addon.label}" class="sr-only peer addon-checkbox" onchange="calculateTotal()">
+                        <div class="w-10 h-5 bg-slate-200 rounded-full peer peer-checked:bg-blue-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+                    </label>
+                </div>
+            `).join("");
         }
 
-        function render() {
-            let id = '';
-            try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = ''; }
-            current = ITEMS[id] || null;
-            if (!current) { show('missing'); return; }
-            if (current.section.startsWith('Jaseb')) { initJaseb(); show('jaseb'); window.scrollTo(0, 0); return; }
-            $('item-section').textContent = current.section;
-            $('item-label').textContent = current.label;
-            $('item-price').textContent = current.price;
-            $('form-error').classList.add('hidden');
-            updateTotal();
-            show('form');
-            window.scrollTo(0, 0);
+        // Jika jenis penyebaran diubah manual di dropdown
+        function onTypeChange() {
+            const newType = document.getElementById("jenis-penyebaran").value;
+            selectedPackage.type = newType;
+            const jumlah = parseInt(selectedPackage.name) || 50;
+            selectedPackage.name = `${jumlah} ${newType}`;
+            const table = newType === "LPFP" ? lpfpPrices : lpmPrices;
+            selectedPackage.price = table[jumlah] || (newType === "LPFP" ? 100 : 80);
+            document.getElementById("badge-paket-terpilih").textContent = `${selectedPackage.name} (${formatRp(selectedPackage.price)})`;
+            calculateTotal();
         }
 
-        function showError(msg) {
-            const el = $('form-error');
-            el.textContent = msg;
-            el.classList.remove('hidden');
+        // Render Input Jam Mulai & Selesai sesuai jumlah sesi
+        function renderSessionInputs() {
+            let sesiInput = document.getElementById("jumlah-sesi");
+            let sesi = parseInt(sesiInput.value) || 1;
+            if (sesi > 3) { sesi = 3; sesiInput.value = 3; }
+            if (sesi < 1) { sesi = 1; sesiInput.value = 1; }
+
+            const container = document.getElementById("sessions-container");
+            const existingValues = [];
+            for (let i = 1; i <= 3; i++) {
+                const s = document.getElementById(`sesi-mulai-${i}`);
+                const e = document.getElementById(`sesi-selesai-${i}`);
+                if (s && e) existingValues[i] = { start: s.value, end: e.value };
+            }
+
+            let html = "";
+            for (let i = 1; i <= sesi; i++) {
+                const defaultStart = existingValues[i]?.start || "09:00";
+                const defaultEnd = existingValues[i]?.end || "23:00";
+                html += `
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                        <div class="sm:col-span-3 text-xs font-bold text-slate-700">
+                            Sesi ${i}
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-[10px] text-slate-400 mb-0.5">Jam Mulai</label>
+                            <input type="time" id="sesi-mulai-${i}" value="${defaultStart}" min="09:00" max="23:00" oninput="validateAndCalculate()"
+                                class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold focus:border-blue-500 outline-none">
+                        </div>
+                        <div class="sm:col-span-1 text-center text-slate-400 text-xs hidden sm:block pt-3">-</div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-[10px] text-slate-400 mb-0.5">Jam Selesai</label>
+                            <input type="time" id="sesi-selesai-${i}" value="${defaultEnd}" min="09:00" max="23:00" oninput="validateAndCalculate()"
+                                class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold focus:border-blue-500 outline-none">
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
         }
 
+        // Konversi HH:MM ke menit
+        function timeToMinutes(timeStr) {
+            if (!timeStr || !timeStr.includes(":")) return null;
+            const [h, m] = timeStr.split(":").map(Number);
+            if (isNaN(h) || isNaN(m)) return null;
+            return h * 60 + m;
+        }
+
+        // Validasi Jam & Hari/Sesi + Logika Inrush
+        function validateAndCalculate() {
+            const hariInput = document.getElementById("jumlah-hari");
+            let hari = parseInt(hariInput.value);
+            if (isNaN(hari) || hari < 1) { hari = 1; }
+            if (hari > 7) { hari = 7; hariInput.value = 7; }
+
+            const sesi = parseInt(document.getElementById("jumlah-sesi").value) || 1;
+            const minOpen = 9 * 60;  // 09:00
+            const maxClose = 23 * 60; // 23:00
+
+            isTimeValid = true;
+            let errorMessage = "";
+            let needsInrush = false;
+            inrushSessionCount = 0;
+
+            for (let i = 1; i <= sesi; i++) {
+                const startVal = document.getElementById(`sesi-mulai-${i}`)?.value;
+                const endVal = document.getElementById(`sesi-selesai-${i}`)?.value;
+                const startMin = timeToMinutes(startVal);
+                const endMin = timeToMinutes(endVal);
+
+                if (startMin === null || endMin === null) {
+                    isTimeValid = false;
+                    errorMessage = `Sesi ${i}: Mohon isi jam mulai dan jam selesai dengan lengkap.`;
+                    break;
+                }
+
+                const duration = endMin - startMin;
+
+                if (startMin < minOpen || endMin > maxClose) {
+                    isTimeValid = false;
+                    errorMessage = `Sesi ${i}: Jam penyebaran wajib berada dalam jam operasional 09.00 - 23.00 WIB.`;
+                    break;
+                }
+                if (duration < 60) {
+                    isTimeValid = false;
+                    errorMessage = `Sesi ${i}: Durasi penyebaran kurang dari 60 menit (${duration > 0 ? duration : 0} menit). Pesanan ditolak, silakan perpanjang jam Anda.`;
+                    break;
+                }
+                if (duration <= 120) {
+                    needsInrush = true;
+                    inrushSessionCount++;
+                }
+            }
+
+            // Tampilkan / sembunyikan pesan error jam
+            const errorBox = document.getElementById("time-error-box");
+            const errorText = document.getElementById("time-error-text");
+            const submitBtn = document.getElementById("btn-submit-payment");
+
+            if (!isTimeValid) {
+                errorText.textContent = errorMessage;
+                errorBox.classList.remove("hidden");
+                submitBtn.disabled = true;
+            } else {
+                errorBox.classList.add("hidden");
+                submitBtn.disabled = false;
+            }
+
+            // Logika Otomatis Inrush
+            const inrushToggle = document.getElementById("toggle-inrush");
+            const inrushBadge = document.getElementById("inrush-badge");
+            
+            if (needsInrush && isTimeValid) {
+                isInrushLocked = true;
+                inrushToggle.checked = true;
+                inrushToggle.disabled = true;
+                inrushBadge.classList.remove("hidden");
+            } else {
+                isInrushLocked = false;
+                inrushToggle.disabled = false;
+                inrushBadge.classList.add("hidden");
+            }
+
+            calculateTotal();
+        }
+
+        // Hitung Estimasi Harga Total
+        function calculateTotal() {
+            const hari = parseInt(document.getElementById("jumlah-hari").value) || 1;
+            const sesi = parseInt(document.getElementById("jumlah-sesi").value) || 1;
+            const totalPenyebaran = hari * sesi;
+            const baseTotal = selectedPackage.price * totalPenyebaran;
+
+            let addonsTotal = 0;
+            const selectedAddons = [];
+            document.querySelectorAll(".addon-checkbox:checked").forEach(cb => {
+                const pricePerRun = parseInt(cb.dataset.price);
+                const addonSubtotal = pricePerRun * totalPenyebaran;
+                addonsTotal += addonSubtotal;
+                if (totalPenyebaran > 1) {
+                    selectedAddons.push(`${cb.dataset.label} (+${formatRp(pricePerRun)} × ${totalPenyebaran} = +${formatRp(addonSubtotal)})`);
+                } else {
+                    selectedAddons.push(`${cb.dataset.label} (+${formatRp(addonSubtotal)})`);
+                }
+            });
+
+            const inrushActive = document.getElementById("toggle-inrush").checked;
+            let inrushFee = 0;
+            let inrushLabelText = "Tidak Aktif";
+
+            if (inrushActive) {
+                if (isInrushLocked && inrushSessionCount > 0) {
+                    // Hitung sesuai jumlah sesi yang durasinya <= 2 jam dikali jumlah hari
+                    const totalInrushRuns = inrushSessionCount * hari;
+                    inrushFee = 100 * totalInrushRuns;
+                    inrushLabelText = totalInrushRuns > 1
+                        ? `AKTIF (+Rp100 × ${inrushSessionCount} sesi × ${hari} hari = +${formatRp(inrushFee)}) (Otomatis)`
+                        : `AKTIF (+${formatRp(inrushFee)}) (Otomatis)`;
+                } else {
+                    // Jika diaktifkan manual (tidak terkunci oleh durasi <= 2 jam), kalikan total penyebaran
+                    inrushFee = 100 * totalPenyebaran;
+                    inrushLabelText = totalPenyebaran > 1
+                        ? `AKTIF (+Rp100 × ${totalPenyebaran} = +${formatRp(inrushFee)})`
+                        : `AKTIF (+${formatRp(inrushFee)})`;
+                }
+            }
+
+            const grandTotal = baseTotal + addonsTotal + inrushFee;
+            currentGrandTotal = grandTotal;
+
+            // Update Detail Ringkasan
+            const summaryEl = document.getElementById("order-summary-details");
+            summaryEl.innerHTML = `
+                <div class="flex justify-between gap-2">
+                    <span>Paket Utama: <strong class="text-slate-900">${selectedPackage.name}</strong></span>
+                </div>
+                <div>Durasi: <strong class="text-slate-900">${hari} Hari × ${sesi} Sesi</strong> (${totalPenyebaran}× penyebaran)</div>
+                <div>Mode Inrush: <strong class="${inrushActive ? 'text-red-600' : 'text-slate-500'}">${inrushLabelText}</strong></div>
+                <div>Fitur Tambahan: <strong class="text-slate-900">${selectedAddons.length > 0 ? selectedAddons.join(", ") : "Tidak ada"}</strong></div>
+            `;
+
+            // Update Total Harga di Kanan
+            document.getElementById("total-price-display").textContent = formatRp(grandTotal);
+        }
+
+        // Kirim pesanan ke Firebase Firestore
         function sendCloud(order) {
             if (!cloudDb) return;
             const data = JSON.parse(JSON.stringify(order));
@@ -493,70 +548,30 @@ addGrouped('ap', 'Apprem', appremGroups);
 
         function saveOrder(order) {
             sendCloud(order);
-            try {
-                const list = JSON.parse(localStorage.getItem('trafstore_orders') || '[]');
-                const i = list.findIndex(o => o.code === order.code);
-                if (i >= 0) list[i] = order; else list.push(order);
-                localStorage.setItem('trafstore_orders', JSON.stringify(list));
-            } catch (e) { /* penyimpanan tidak tersedia */ }
         }
 
-        function submitOrder() {
-            if (!current) return;
-            const nama = $('f-nama').value.trim();
-            const wa = $('f-wa').value.replace(/[\s-]/g, '');
-            const qty = getQty();
-            const note = $('f-note').value.trim();
-
-            if (!nama) return showError('Nama pemesan wajib diisi.');
-            if (!/^(\+?62|0)8\d{7,12}$/.test(wa)) return showError('Nomor WhatsApp belum benar. Contoh: 08123456789');
-
-            lastOrder = {
-                code: 'TS-' + Date.now().toString(36).toUpperCase().slice(-6),
-                itemId: current.id,
-                item: current.label,
-                section: current.section,
-                price: current.price,
-                qty,
-                total: current.amount * qty,
-                approx: current.approx,
-                nama, wa, note,
-                createdAt: new Date().toISOString()
-            };
-
-            const rows = [
-                ['Item', lastOrder.item],
-                ['Jumlah', lastOrder.qty + 'x'],
-                ['Total', fmtRp(lastOrder.total) + (lastOrder.approx ? '+' : '')],
-                ['Nama', lastOrder.nama],
-                ['WhatsApp', lastOrder.wa]
-            ];
-            if (lastOrder.note) rows.push(['Catatan', lastOrder.note]);
-            showDone(lastOrder.code, rows);
-        }
-
-        // ===== POP UP PEMBAYARAN =====
+        // Pop-up Pembayaran QRIS
         function openPay() {
             if (!lastOrder) return;
-            $('pay-code').textContent = lastOrder.code;
-            $('pay-total').textContent = fmtRp(lastOrder.total) + (lastOrder.approx ? '+' : '');
-            $('pay-approx').classList.toggle('hidden', !lastOrder.approx);
-            const img = $('pay-qris');
+            document.getElementById('pay-code').textContent = lastOrder.code;
+            document.getElementById('pay-total').textContent = formatRp(lastOrder.total);
+            const img = document.getElementById('pay-qris');
+            const miss = document.getElementById('pay-qris-miss');
             img.classList.remove('hidden');
-            $('pay-qris-miss').classList.add('hidden');
+            miss.classList.add('hidden');
             img.onerror = () => {
                 img.classList.add('hidden');
-                $('pay-qris-miss').classList.remove('hidden');
+                miss.classList.remove('hidden');
             };
             img.src = QRIS_SRC;
-            const m = $('pay-modal');
+            const m = document.getElementById('pay-modal');
             m.classList.remove('hidden');
             m.classList.add('flex');
             document.body.style.overflow = 'hidden';
         }
 
         function closePay() {
-            const m = $('pay-modal');
+            const m = document.getElementById('pay-modal');
             m.classList.add('hidden');
             m.classList.remove('flex');
             document.body.style.overflow = '';
@@ -566,250 +581,86 @@ addGrouped('ap', 'Apprem', appremGroups);
             if (!lastOrder) return;
             lastOrder.status = lastOrder.status || 'baru';
             lastOrder.contactedAt = new Date().toISOString();
-            saveOrder(lastOrder); // masuk ke halaman owner
-            const detail = lastOrder.adminText
-                ? lastOrder.adminText.split('\n').slice(1).join('\n')
-                : lastOrder.item + ' x' + lastOrder.qty + '\nAtas nama ' + lastOrder.nama;
+            saveOrder(lastOrder);
             const text = 'Misi min, saya sudah buat pesanan *' + lastOrder.code + '*\n' +
-                detail + '\n' +
-                'Total: ' + fmtRp(lastOrder.total) + (lastOrder.approx ? '+' : '') + '\n\n' +
+                'Jaseb ' + lastOrder.item + ' - ' + lastOrder.hari + ' hari x ' + lastOrder.sesi + ' sesi\n' +
+                'Nama list: ' + lastOrder.namaList + '\n' +
+                'Add-on: ' + (lastOrder.addons.length ? lastOrder.addons.join(', ') : 'Tidak ada') + '\n' +
+                'Total: ' + formatRp(lastOrder.total) + '\n\n' +
                 'Saya kirim list dan bukti transfer di chat ini ya.';
             window.open('https://wa.me/' + ADMIN_WA + '?text=' + encodeURIComponent(text), '_blank');
         }
 
-        // ===== FORM JASEB (DETAIL LIST) =====
-        const J_ADDONS = { foto: 50, record: 100, store: 100, bervideo: 50, fee1821: 100 };
-        const J_ADDON_NAMES = { foto: 'Foto (Berfoto)', record: 'Record', store: 'Store', bervideo: 'Bervideo', fee1821: 'Fee 1821+' };
-        const J_INRUSH = 100;
-        const J_OPEN = 9 * 60, J_CLOSE = 23 * 60;
-        const J_DEFAULT_TIMES = [['09:00', '23:00'], ['13:00', '23:00'], ['18:00', '23:00']];
-        let jJenis = 'LPM';
-        let jJumlah = 10;
-        let jTimes = J_DEFAULT_TIMES.map(t => t.slice());
-        let jRenderedSesi = 0;
-
-        const toMin = (v) => { const m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null; };
-        const dotTime = (v) => (v || '').replace(':', '.');
-        const fmtDur = (d) => { const h = Math.floor(d / 60), m = d % 60; return (h ? h + ' jam' : '') + (h && m ? ' ' : '') + (m ? m + ' menit' : ''); };
-
-        function jBase(jenis, jumlah) {
-            const table = jenis === 'LPM' ? lpmPrices : lpfpPrices;
-            if (table[jumlah] !== undefined) return table[jumlah];
-            return jenis === 'LPM' ? 30 + jumlah : jumlah * 2;
-        }
-
-        function initJaseb() {
-            jJumlah = parseInt(current.id.split('-')[1], 10) || 10;
-            jJenis = current.id.indexOf('lpfp') === 0 ? 'LPFP' : 'LPM';
-            jTimes = J_DEFAULT_TIMES.map(t => t.slice());
-            jRenderedSesi = 0;
-            $('j-nama').value = '';
-            $('j-wa').value = '';
-            $('j-hari').value = 1;
-            $('j-sesi').value = 1;
-            Object.keys(J_ADDONS).forEach(k => { $('ad-' + k).checked = false; });
-            $('j-error').classList.add('hidden');
-            $('j-item').textContent = jJumlah + ' ' + jJenis;
-            jSetJenis(jJenis);
-        }
-
-        function jSetJenis(j) {
-            jJenis = j;
-            const on = 'py-3 rounded-2xl font-extrabold text-sm bg-indigo-600 text-white shadow-sm transition-all';
-            const off = 'py-3 rounded-2xl font-extrabold text-sm bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all';
-            $('j-btn-lpm').className = j === 'LPM' ? on : off;
-            $('j-btn-lpfp').className = j === 'LPFP' ? on : off;
-            $('j-item').textContent = jJumlah + ' ' + j;
-            $('j-item-sub').textContent = 'Jumlah ' + jJumlah + ' grup · ' + fmtRp(jBase(j, jJumlah)) + ' per sebar';
-            jRecalc();
-        }
-
-        function jSaveTimes() {
-            for (let i = 0; i < jRenderedSesi; i++) {
-                const a = $('j-start-' + i), b = $('j-end-' + i);
-                if (a && b) jTimes[i] = [a.value, b.value];
-            }
-        }
-
-        function jRenderTimes(n) {
-            jSaveTimes();
-            jRenderedSesi = n;
-            let h = '';
-            for (let i = 0; i < n; i++) {
-                const t = jTimes[i] || J_DEFAULT_TIMES[i];
-                h += `<div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
-                    <div class="grid grid-cols-12 gap-2 items-center">
-                        <span class="col-span-3 text-[11px] font-bold text-indigo-700">Sesi ${i + 1}</span>
-                        <input type="time" id="j-start-${i}" value="${t[0]}" oninput="jRecalc()" class="col-span-4 min-w-0 px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-center focus:outline-none focus:border-indigo-500">
-                        <span class="col-span-1 text-center text-xs font-bold text-slate-400">-</span>
-                        <input type="time" id="j-end-${i}" value="${t[1]}" oninput="jRecalc()" class="col-span-4 min-w-0 px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-center focus:outline-none focus:border-indigo-500">
-                    </div>
-                    <p id="j-terr-${i}" class="text-[11px] font-semibold mt-1.5 text-slate-400"></p>
-                </div>`;
-            }
-            $('j-times').innerHTML = h;
-        }
-
-        function jOnSesi() {
-            const raw = $('j-sesi').value.trim();
-            const n = /^\d+$/.test(raw) ? parseInt(raw, 10) : 0;
-            const valid = n >= 1 && n <= 3 ? n : 0;
-            if (valid !== jRenderedSesi) jRenderTimes(valid);
-            jRecalc();
-        }
-
-        function jCalc() {
-            const errs = [];
-            const hariRaw = $('j-hari').value.trim();
-            const sesiRaw = $('j-sesi').value.trim();
-            const hari = /^\d+$/.test(hariRaw) ? parseInt(hariRaw, 10) : null;
-            const sesi = /^\d+$/.test(sesiRaw) ? parseInt(sesiRaw, 10) : null;
-            let hariErr = '', sesiErr = '';
-            if (hari === null) hariErr = 'Isi jumlah hari dengan angka bulat.';
-            else if (hari < 1) hariErr = 'Minimal 1 hari.';
-            else if (hari > 7) hariErr = 'Maksimal 7 hari. Lebih dari itu gagal.';
-            if (sesi === null) sesiErr = 'Isi jumlah sesi dengan angka bulat.';
-            else if (sesi < 1) sesiErr = 'Minimal 1 sesi.';
-            else if (sesi > 3) sesiErr = 'Maksimal 3 sesi. Lebih dari itu gagal.';
-            if (hariErr) errs.push('Hari: ' + hariErr);
-            if (sesiErr) errs.push('Sesi: ' + sesiErr);
-
-            const sessions = [];
-            const n = sesiErr ? 0 : sesi;
-            for (let i = 0; i < n; i++) {
-                const sv = $('j-start-' + i) ? $('j-start-' + i).value : '';
-                const ev = $('j-end-' + i) ? $('j-end-' + i).value : '';
-                const s = toMin(sv), e = toMin(ev);
-                const r = { start: sv, end: ev, dur: 0, inrush: false, err: '' };
-                if (s === null || e === null) r.err = 'Isi jam mulai dan jam selesai.';
-                else if (s < J_OPEN || s > J_CLOSE || e < J_OPEN || e > J_CLOSE) r.err = 'Jam harus di antara 09.00 - 23.00.';
-                else if (e <= s) r.err = 'Jam selesai harus setelah jam mulai.';
-                else {
-                    r.dur = e - s;
-                    if (r.dur < 60) r.err = 'Durasi kurang dari 1 jam, tidak bisa dipesan.';
-                    else if (r.dur <= 120) r.inrush = true;
-                }
-                if (r.err) errs.push('Sesi ' + (i + 1) + ': ' + r.err);
-                sessions.push(r);
-            }
-            return { errs, hari, sesi, hariErr, sesiErr, sessions };
-        }
-
-        function jRecalc() {
-            const st = jCalc();
-            const setErr = (id, msg) => { const el = $(id); el.textContent = msg; el.classList.toggle('hidden', !msg); };
-            setErr('j-hari-err', st.hariErr);
-            setErr('j-sesi-err', st.sesiErr);
-            st.sessions.forEach((r, i) => {
-                const el = $('j-terr-' + i);
-                if (!el) return;
-                if (r.err) { el.textContent = r.err; el.className = 'text-[11px] font-semibold mt-1.5 text-rose-600'; }
-                else if (r.inrush) { el.textContent = 'Durasi ' + fmtDur(r.dur) + ' · terhitung Inrush (+' + J_INRUSH + ')'; el.className = 'text-[11px] font-semibold mt-1.5 text-amber-700'; }
-                else { el.textContent = 'Durasi ' + fmtDur(r.dur); el.className = 'text-[11px] font-semibold mt-1.5 text-slate-400'; }
-            });
-
-            const valid = st.errs.length === 0;
-            const hari = valid ? st.hari : (st.hariErr ? 1 : st.hari);
-            const sesi = valid ? st.sesi : (st.sesiErr ? 1 : st.sesi);
-            const sebar = sesi * hari;
-            const per = sebar > 1 ? (hari > 1 ? sesi + ' sesi × ' + hari + ' hari' : sebar + ' sesi') : '1 sesi';
-
-            let addonPerSebar = 0;
-            Object.keys(J_ADDONS).forEach(k => {
-                const on = $('ad-' + k).checked;
-                const p = J_ADDONS[k];
-                if (on) addonPerSebar += p;
-                $('ad-' + k + '-sub').innerHTML = on
-                    ? '+' + p + ' × ' + per + ' = <b class="text-white">' + (p * sebar) + '</b>'
-                    : '+' + p;
-            });
-
-            const inrushN = st.sessions.filter(r => r.inrush).length;
-            const inrushBox = $('ad-inrush');
-            inrushBox.checked = inrushN > 0;
-            const inrushTotal = inrushN * J_INRUSH * hari;
-            $('ad-inrush-sub').innerHTML = inrushN > 0
-                ? '+' + J_INRUSH + ' × ' + (hari > 1 ? inrushN + ' sesi × ' + hari + ' hari' : inrushN + ' sesi') + ' memenuhi syarat = <b class="text-white">' + inrushTotal + '</b>'
-                : '+' + J_INRUSH + ' · otomatis jika sesi 1 - 2 jam';
-
-            const base = jBase(jJenis, jJumlah);
-            const total = (base + addonPerSebar) * sebar + inrushTotal;
-            $('j-total').textContent = valid ? fmtRp(total) : '—';
-            $('j-summary').textContent = jJenis + ' | ' + sesi + '× Sesi | ' + jJumlah + ' Grup | ' + hari + ' Hari';
-            return { st, valid, total, hari, sesi, inrushN, addonPerSebar };
-        }
-
-        function submitJaseb() {
-            const r = jRecalc();
-            const msgs = [];
-            const nama = $('j-nama').value.trim();
-            const wa = $('j-wa').value.replace(/[\s-]/g, '');
-            if (!nama) msgs.push('Nama list wajib diisi.');
-            if (!wa) msgs.push('Nomor WhatsApp wajib diisi.');
-            else if (!/^(\+?62|0)8\d{7,12}$/.test(wa)) msgs.push('Nomor WhatsApp belum benar. Contoh: 08123456789');
-            r.st.errs.forEach(e => msgs.push(e));
-            const box = $('j-error');
-            if (msgs.length) {
-                box.textContent = 'Pesanan belum bisa dibuat:\n- ' + msgs.join('\n- ');
-                box.classList.remove('hidden');
-                box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Handle Submit Pembayaran -> Simpan ke Firebase & Buka QRIS
+        function handlePaymentSubmit(e) {
+            e.preventDefault();
+            if (!isTimeValid) {
+                showToast("Mohon perbaiki jam penyebaran terlebih dahulu!", "error");
                 return;
             }
-            box.classList.add('hidden');
+            const namaList = document.getElementById("nama-list").value.trim();
+            const wa = document.getElementById("nomor-wa").value.replace(/[\s-]/g, '');
+            const hari = parseInt(document.getElementById("jumlah-hari").value) || 1;
+            const sesi = parseInt(document.getElementById("jumlah-sesi").value) || 1;
 
-            const addons = Object.keys(J_ADDONS).filter(k => $('ad-' + k).checked).map(k => J_ADDON_NAMES[k]);
-            if (r.inrushN > 0) addons.push('Inrush');
-            const times = r.st.sessions.map(x => ({ start: x.start, end: x.end, inrush: x.inrush }));
-            const label = jJumlah + ' ' + jJenis;
+            const addons = [];
+            document.querySelectorAll(".addon-checkbox:checked").forEach(cb => addons.push(cb.dataset.label));
+            if (document.getElementById("toggle-inrush").checked) addons.push("Inrush");
+
+            const sesiTimes = [];
+            for (let i = 1; i <= sesi; i++) {
+                const start = document.getElementById(`sesi-mulai-${i}`)?.value || "09:00";
+                const end = document.getElementById(`sesi-selesai-${i}`)?.value || "23:00";
+                sesiTimes.push({ start, end, inrush: isInrushLocked });
+            }
+
+            const jumlah = parseInt(selectedPackage.name) || 50;
             lastOrder = {
                 code: 'TS-' + Date.now().toString(36).toUpperCase().slice(-6),
-                itemId: current.id, item: label, section: 'Jaseb', jenis: jJenis, jumlah: jJumlah,
-                namaList: nama, wa, hari: r.hari, sesi: r.sesi, sesiTimes: times, addons,
-                total: r.total, approx: false, createdAt: new Date().toISOString()
+                itemId: `${selectedPackage.type.toLowerCase()}-${jumlah}`,
+                item: selectedPackage.name,
+                section: 'Jaseb',
+                jenis: selectedPackage.type,
+                jumlah,
+                namaList,
+                wa,
+                hari,
+                sesi,
+                sesiTimes,
+                addons,
+                total: currentGrandTotal,
+                approx: false,
+                createdAt: new Date().toISOString()
             };
-            lastOrder.adminText = 'Misi min, saya sudah buat pesanan *' + lastOrder.code + '*\nJaseb ' + label + ' - ' + r.hari + ' hari x ' + r.sesi + ' sesi\nNama list ' + nama;
 
-            const rows = [
-                ['Item', 'Jaseb ' + label],
-                ['Nama list', nama],
-                ['WhatsApp', wa],
-                ['Durasi', r.hari + ' hari × ' + r.sesi + ' sesi']
-            ];
-            times.forEach((t, i) => rows.push(['Sesi ' + (i + 1), dotTime(t.start) + ' - ' + dotTime(t.end) + (t.inrush ? ' (Inrush)' : '')]));
-            rows.push(['Add-on', addons.length ? addons.join(', ') : 'Tidak ada']);
-            rows.push(['Total', fmtRp(r.total)]);
-            showDone(lastOrder.code, rows);
-        }
-
-        function showDone(code, rows) {
-            saveOrder(lastOrder); // kirim ke Firebase begitu pesanan dibuat
-            $('done-code').textContent = code;
-            $('done-summary').innerHTML = '';
-            rows.forEach(([k, v]) => {
-                const row = document.createElement('div');
-                row.className = 'flex justify-between gap-3';
-                const a = document.createElement('span');
-                a.className = 'text-slate-500';
-                a.textContent = k;
-                const b = document.createElement('span');
-                b.className = 'font-bold text-right break-words min-w-0';
-                b.textContent = v;
-                row.appendChild(a);
-                row.appendChild(b);
-                $('done-summary').appendChild(row);
-            });
-            show('done');
-            window.scrollTo(0, 0);
+            saveOrder(lastOrder);
+            showToast(`Pesanan ${lastOrder.code} berhasil disimpan!`, "success");
             openPay();
         }
 
-        // render awal Jaseb: sinkronkan jumlah sesi dengan input
-        const _initJasebOrig = initJaseb;
-        initJaseb = function () { _initJasebOrig(); jRenderTimes(1); jRecalc(); };
+        // Baca paket dari URL hash (misal: order.html#lpm-50 atau order.html#lpfp-100)
+        function loadPackageFromHash() {
+            const hash = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+            if (!hash) return;
+            const match = /^(lpm|lpfp)-(\d+)$/.exec(hash);
+            if (match) {
+                const type = match[1].toUpperCase();
+                const jumlah = parseInt(match[2], 10);
+                const table = type === "LPFP" ? lpfpPrices : lpmPrices;
+                if (table[jumlah] !== undefined) {
+                    selectedPackage = { type, name: `${jumlah} ${type}`, price: table[jumlah] };
+                    document.getElementById("jenis-penyebaran").value = type;
+                    document.getElementById("badge-paket-terpilih").textContent = `${selectedPackage.name} (${formatRp(selectedPackage.price)})`;
+                }
+            }
+        }
 
-        ['back-link', 'missing-back', 'done-back'].forEach(id => { $(id).href = STORE_URL; });
-        window.addEventListener('hashchange', render);
-        render();
+        // Inisialisasi saat halaman dibuka
+        renderAddons();
+        renderSessionInputs();
+        loadPackageFromHash();
+        window.addEventListener('hashchange', () => { loadPackageFromHash(); calculateTotal(); });
+        validateAndCalculate();
     </script>
 </body>
 </html>

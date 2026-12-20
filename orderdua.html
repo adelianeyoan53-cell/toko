@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Pesan Detail - Trafalgar Store</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+// Katalog khusus Editing, Wording, dan Setup Acc.
+// PENTING: urutan dan isi harus sama dengan katalog di order.html / index.html supaya id item cocok.
+
+const editAccountGroups = [
+    { header: "- PROFILE", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
+    { header: "- MOODBOARD BASIC + HEADER", items: [{n: "3 SLIDE", p: "Rp6.000"}, {n: "6 SLIDE", p: "Rp10.000"}] },
+    { header: "- MOODBOARD DECO SIMPLE + HEADER", items: [{n: "3 SLIDE", p: "Rp10.000"}, {n: "6 SLIDE", p: "Rp14.000"}] },
+    { header: "- MOODBOARD DECO MEDIUM + HEADER", items: [{n: "3 SLIDE", p: "Rp14.000"}, {n: "6 SLIDE", p: "Rp18.000"}] },
+    { header: "- MOODBOARD DECO FULL + HEADER", items: [{n: "3 SLIDE", p: "Rp18.000"}, {n: "6 SLIDE", p: "Rp22.000"}] },
+    { header: "- LOVEBOARD DECO SIMPLE + HEADER", items: [{n: "3 SLIDE", p: "Rp10.000"}, {n: "6 SLIDE", p: "Rp14.000"}] },
+    { header: "- LOVEBOARD DECO MEDIUM + HEADER", items: [{n: "3 SLIDE", p: "Rp14.000"}, {n: "6 SLIDE", p: "Rp18.000"}] },
+    { header: "- LOVEBOARD DECO FULL + HEADER", items: [{n: "3 SLIDE", p: "Rp18.000"}, {n: "6 SLIDE", p: "Rp22.000"}] },
+];
+
+const editRandomGroups = [
+    { header: "- MANIPS", items: [{n: "SELCA", p: "Rp4.000"}, {n: "HALF BODY", p: "Rp7.000"}, {n: "FULL BODY", p: "Rp10.000"}, {n: "REALITIS", p: "Rp14.000"}, {n: "COMPLEX", p: "Rp17.000+"}] },
+    { header: "- SCRIBBLE", items: [{n: "SIMPLE", p: "Rp3.000"}, {n: "MEDIUM", p: "Rp6.000"}, {n: "FULL", p: "Rp9.000"}] }
+];
+
+const editCoupleGroups = [
+    { header: "- WALLPAPER COUPLE", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
+    { header: "- CYBER COUPLE", items: [{n: "SIMPLE", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "FULL", p: "Rp11.000"}] },
+    { header: "- POLAROID PHOTO", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
+    { header: "- CLOSE UP FOTBAR", items: [{n: "SIMPLE", p: "Rp4.000"}, {n: "MEDIUM", p: "Rp7.000"}, {n: "FULL", p: "Rp10.000"}] }
+];
+
+const editGroupGroups = [
+    { header: "- ID CARD", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
+    { header: "- TWINBON", items: [{n: "SIMPLE", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "FULL", p: "Rp11.000"}] },
+    { header: "- TWINBON BDAY", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
+    { header: "- TEMPLATE EVENT", items: [{n: "SIMPLE", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "FULL", p: "Rp11.000"}] },
+    { header: "- TEMPLATE BDAY", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
+    { header: "- TICKET DONE", items: [{n: "SIMPLE", p: "Rp4.000"}, {n: "MEDIUM", p: "Rp7.000"}, {n: "FULL", p: "Rp10.000"}] },
+    { header: "- SURAT HAK PATEN", items: [{n: "SIMPLE", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "FULL", p: "Rp11.000"}] },
+    { header: "- RAPORT", items: [{n: "SIMPLE", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "FULL", p: "Rp11.000"}] },
+    { header: "- SERTIFIKAT", items: [{n: "SIMPLE", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "FULL", p: "Rp11.000"}] },
+    { header: "- ARTIKEL NON-MATERI", items: [{n: "SIMPLE", p: "Rp4.000"}, {n: "MEDIUM", p: "Rp7.000"}, {n: "FULL", p: "Rp10.000"}] },
+    { header: "- ARTIKEL WITH-MATERI", items: [{n: "SIMPLE", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "FULL", p: "Rp13.000"}] },
+    { header: "- YEARBOOK", items: [{n: "SIMPLE", p: "Rp10.000"}, {n: "MEDIUM", p: "Rp13.000"}, {n: "FULL", p: "Rp16.000"}] }
+];
+
+const wordingGroups = [
+    { header: "— WORDING PACK BIASA [BIO + DN + LOC] —", items: [{n: "SHORT", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "LONG", p: "Rp13.000"}] },
+    { header: "— WORDING PACK COMPLETE [BIO + DN + LOC + TITLE KATALOG + FAKE IG] —", items: [{n: "SHORT", p: "Rp14.000"}, {n: "MEDIUM", p: "Rp17.000"}, {n: "LONG", p: "Rp20.000"}] },
+    { header: "— WORDING BIO —", items: [{n: "SHORT", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "LONG", p: "Rp11.000"}] },
+    { header: "— WORDING PFP —", items: [{n: "SHORT", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "LONG", p: "Rp11.000"}] },
+    { header: "— WORDING LOCATION —", items: [{n: "SHORT", p: "Rp3.000"}, {n: "MEDIUM", p: "Rp6.000"}, {n: "LONG", p: "Rp9.000"}] },
+    { header: "— WORDING DISPLAY NAME —", items: [{n: "SHORT", p: "Rp3.000"}, {n: "MEDIUM", p: "Rp6.000"}, {n: "LONG", p: "Rp9.000"}] },
+    { header: "— WORDING TITLE KATALOG —", items: [{n: "SHORT", p: "Rp4.000"}, {n: "MEDIUM", p: "Rp7.000"}, {n: "LONG", p: "Rp10.000"}] },
+    { header: "— WORDING LIST GROUP —", items: [{n: "SHORT", p: "Rp9.000"}, {n: "MEDIUM", p: "Rp11.000"}, {n: "LONG", p: "Rp14.000"}] },
+    { header: "— WORDING BIRTHDAY —", items: [{n: "SHORT", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "LONG", p: "Rp11.000"}] },
+    { header: "— WORDING UP-CHR —", items: [{n: "SHORT", p: "Rp4.000"}, {n: "MEDIUM", p: "Rp7.000"}, {n: "LONG", p: "Rp11.000"}] },
+    { header: "— WORDING HASHTAG —", items: [{n: "SHORT", p: "Rp6.000"}, {n: "MEDIUM", p: "Rp9.000"}, {n: "LONG", p: "Rp11.000"}] },
+    { header: "— WORDING DESK GROUP —", items: [{n: "SHORT", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "LONG", p: "Rp13.000"}] },
+    { header: "— WORDING DESK KATALOG —", items: [{n: "SHORT", p: "Rp7.000"}, {n: "MEDIUM", p: "Rp10.000"}, {n: "LONG", p: "Rp13.000"}] },
+    { header: "— WORDING FAKE IG —", items: [{n: "SHORT", p: "Rp3.000"}, {n: "MEDIUM", p: "Rp6.000"}, {n: "LONG", p: "Rp9.000"}] }
+];
+
+const setupPaketa = [
+    {n: "SHORT", p: "RP10.000"},
+    {n: "MEDIUM", p: "RP12.000"},
+    {n: "LONG", p: "RP15.000"}
+];
+
+const setupPaketb = [
+    {n: "SHORT", p: "RP12.000"},
+    {n: "MEDIUM", p: "RP14.000"},
+    {n: "LONG", p: "RP17.000"}
+];
+
+const setupPaketc = [
+    {n: "SHORT", p: "RP15.000"},
+    {n: "MEDIUM", p: "RP18.000"},
+    {n: "LONG", p: "RP21.000"}
+];
+
+const setupBirthday = [
+    {n: "SHORT", p: "RP12.000"},
+    {n: "MEDIUM", p: "RP15.000"},
+    {n: "LONG", p: "RP18.000"}
+];
+
+const ITEMS = {};
+const parseAmount = (p) => parseInt(String(p).replace(/[^0-9]/g, ''), 10) || 0;
+const cleanHeader = (h) => h.replace(/^[-—\s]+|[-—\s]+$/g, '');
+const fmtRp = (n) => 'Rp' + n.toLocaleString('id-ID');
+
+function addItem(id, section, label, price) {
+    const item = { id, section, label, price, amount: parseAmount(price), approx: /\+\s*$/.test(price) };
+    ITEMS[id] = item;
+    return item;
+}
+function addGrouped(prefix, section, groups) {
+    groups.forEach((g, gi) => g.items.forEach((it, ii) => {
+        it.id = `${prefix}-${gi}-${ii}`;
+        addItem(it.id, section, `${cleanHeader(g.header)} — ${it.n}`, it.p);
+    }));
+}
+function addFlat(prefix, section, arr, labelFn) {
+    arr.forEach((it, i) => {
+        it.id = `${prefix}-${i}`;
+        addItem(it.id, section, labelFn(it), it.p);
+    });
+}
+
+addGrouped('ea', 'Editing', editAccountGroups);
+addGrouped('er', 'Editing', editRandomGroups);
+addGrouped('ec', 'Editing', editCoupleGroups);
+addGrouped('eg', 'Editing', editGroupGroups);
+addGrouped('wd', 'Wording', wordingGroups);
+addFlat('sa', 'Setup Acc', setupPaketa, i => `Setup Paket A (${i.n})`);
+addFlat('sb', 'Setup Acc', setupPaketb, i => `Setup Paket B (${i.n})`);
+addFlat('sc', 'Setup Acc', setupPaketc, i => `Setup Paket C (${i.n})`);
+addFlat('sbd', 'Setup Acc', setupBirthday, i => `Birthday Pack (${i.n})`);
+</script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+    <header class="bg-slate-900 text-white sticky top-0 z-50 border-b border-slate-800 shadow-lg">
+        <div class="max-w-xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+            <div>
+                <h1 class="text-base font-extrabold tracking-wide">TRAFALGAR STORE</h1>
+                <p class="text-[11px] text-blue-300 font-medium">Pesanan Detail</p>
+            </div>
+            <a id="back-link" href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold">← Toko</a>
+        </div>
+    </header>
+
+    <main class="max-w-xl mx-auto px-4 py-6 pb-16">
+
+        <!-- FORM DETAIL -->
+        <section id="view-form" class="hidden space-y-4">
+            <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-5 rounded-3xl shadow-lg">
+                <p id="item-section" class="text-[11px] font-bold uppercase tracking-wider text-blue-300"></p>
+                <h2 id="item-label" class="text-lg font-black mt-1 leading-snug"></h2>
+                <p id="item-price" class="text-sm font-bold text-blue-200 mt-1"></p>
+            </div>
+
+            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Nama Pemesan <span class="text-rose-500">*</span></label>
+                    <input id="f-nama" type="text" placeholder="Contoh: Aroon" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Nomor WhatsApp <span class="text-rose-500">*</span></label>
+                    <input id="f-wa" type="tel" inputmode="numeric" placeholder="Contoh: 08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Jenis Pesanan</label>
+                    <input id="f-jenis" type="text" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-slate-600 cursor-not-allowed">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Ukuran <span class="text-rose-500">*</span></label>
+                    <input id="f-ukuran" type="text" placeholder="Contoh: 1:1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Muse <span class="text-rose-500">*</span></label>
+                    <p class="text-[11px] text-slate-400 mb-2">Isi minimal 1 nama muse. Tiap kolom tambahan +Rp1.500.</p>
+                    <div id="muse-list" class="space-y-2"></div>
+                    <button type="button" onclick="addMuse()" class="mt-2 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700 transition">+ Tambah Muse (+Rp1.500)</button>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Theme <span class="text-rose-500">*</span></label>
+                    <input id="f-theme" type="text" placeholder="Contoh: winter" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Warna <span class="text-rose-500">*</span></label>
+                    <input id="f-warna" type="text" placeholder="Contoh: merah / merah putih" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Waktu</label>
+                    <p class="text-[11px] text-slate-400 mb-2">Pilih kalau butuh cepat. Tap lagi untuk membatalkan.</p>
+                    <div id="waktu-list" class="grid grid-cols-2 gap-2.5"></div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Detail Lainnya (opsional)</label>
+                    <textarea id="f-detail" rows="4" maxlength="500" oninput="updateCount()" placeholder="Tulis detail tambahan: link inspirasi, request khusus, dan lain-lain" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-500 resize-y"></textarea>
+                    <p id="detail-count" class="text-[11px] text-slate-400 text-right mt-1">0 / 500</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white space-y-2">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Estimasi Total</p>
+                            <p id="total-note" class="hidden text-[11px] text-indigo-200 mt-0.5">Harga final dikonfirmasi admin</p>
+                        </div>
+                        <div id="total" class="text-xl font-black flex-shrink-0"></div>
+                    </div>
+                    <div id="breakdown" class="text-[11px] text-indigo-100 font-medium space-y-0.5 border-t border-white/20 pt-2"></div>
+                </div>
+
+                <p id="form-error" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
+
+                <button type="button" onclick="submitOrder()" class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-md transition">Buat Pesanan</button>
+                <p class="text-[11px] text-slate-400 text-center">Tidak perlu login atau PIN.</p>
+            </div>
+        </section>
+
+        <!-- ITEM TIDAK DITEMUKAN -->
+        <section id="view-missing" class="hidden bg-white p-6 rounded-3xl border border-slate-200 shadow-sm text-center space-y-3">
+            <p class="text-3xl">🛍️</p>
+            <h2 class="text-base font-extrabold">Belum ada item yang dipilih</h2>
+            <p class="text-xs text-slate-500">Pilih dulu item yang mau dipesan dari halaman toko.</p>
+            <a id="missing-back" href="index.html" class="inline-block px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Ke Halaman Toko</a>
+        </section>
+
+        <!-- SUKSES -->
+        <section id="view-done" class="hidden bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+            <div class="text-center space-y-1">
+                <p class="text-3xl">✅</p>
+                <h2 class="text-base font-extrabold">Pesanan Tercatat</h2>
+                <p class="text-xs text-slate-500">Simpan kode pesananmu</p>
+                <p id="done-code" class="text-2xl font-black tracking-widest text-blue-600"></p>
+            </div>
+            <div id="done-summary" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 font-medium"></div>
+            <p class="text-xs text-amber-800 font-semibold bg-amber-50 border border-amber-200 p-3 rounded-xl">Jangan bayar dulu, tunggu jawaban admin ya.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="openPay()" class="py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition">Lihat QRIS &amp; Total</button>
+                <button type="button" onclick="contactAdmin()" class="py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs transition">Hubungi Admin (WhatsApp)</button>
+                <a id="done-back" href="index.html" class="sm:col-span-2 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs text-center border border-slate-200 transition">Pesan Item Lain</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- POP UP PEMBAYARAN -->
+    <div id="pay-modal" class="hidden fixed inset-0 z-[100] items-end sm:items-center justify-center p-3 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-sm max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl p-5 space-y-4">
+            <div class="text-center space-y-1">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kode Pesanan</p>
+                <p id="pay-code" class="text-xl font-black tracking-widest text-blue-600"></p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-center">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Total Pembayaran</p>
+                <p id="pay-total" class="text-2xl font-black mt-0.5"></p>
+                <p id="pay-approx" class="hidden text-[11px] text-indigo-200 mt-0.5">Harga final dikonfirmasi admin</p>
+            </div>
+
+            <div class="text-center space-y-2">
+                <p class="text-xs font-bold text-slate-500">Scan QRIS untuk membayar</p>
+                <img id="pay-qris" src="" alt="QRIS Trafalgar Store" class="mx-auto w-56 h-56 object-contain rounded-2xl border border-slate-200 bg-white p-2">
+                <p id="pay-qris-miss" class="hidden text-xs font-semibold text-rose-600">Gambar QRIS belum ditemukan. Hubungi admin untuk minta QRIS.</p>
+            </div>
+
+            <ol class="text-[11px] text-slate-600 font-medium space-y-1 list-decimal pl-4">
+                <li>Bayar sesuai total lewat QRIS di atas.</li>
+                <li>Screenshot bukti transfer.</li>
+                <li>Klik tombol di bawah, lalu kirim <b>bukti transfer</b> ke admin.</li>
+            </ol>
+
+            <button type="button" onclick="contactAdmin()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-md transition">Hubungi Admin (Kirim Bukti TF)</button>
+            <button type="button" onclick="closePay()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs border border-slate-200 transition">Tutup</button>
+        </div>
+    </div>
+
+    <!-- ===== FIREBASE (sama dengan order.html) ===== -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBDuAd5zooBl9FJJvE3q88RQyAX_c5oPNQ",
+            authDomain: "trafstore.firebaseapp.com",
+            projectId: "trafstore",
+            storageBucket: "trafstore.firebasestorage.app",
+            messagingSenderId: "862497364314",
+            appId: "1:862497364314:web:bc82a715469990a5b17b63"
+        };
+        let cloudDb = null;
+        try {
+            if (!firebaseConfig.apiKey.startsWith('ISI')) {
+                firebase.initializeApp(firebaseConfig);
+                cloudDb = firebase.firestore();
+            }
+        } catch (e) { console.error('Firebase gagal dimulai', e); }
+    </script>
+    <script>
+        const STORE_URL = 'index.html';
+        const ADMIN_WA = '6285167971251';
+        const QRIS_SRC = 'https://i.pinimg.com/736x/d4/3a/3a/d43a3a170ccf3a00f90555efd9d9fb73.jpg';
+        const $ = (id) => document.getElementById(id);
+
+        const MUSE_BASE = 3;
+        const MUSE_FEE = 1500;
+        const DETAIL_MAX = 500;
+        const WAKTU = [
+            { id: 'lt24', label: 'Inrush <24 jam', fee: 6000 },
+            { id: 'd1', label: 'Inrush 24 jam', fee: 5000 },
+            { id: 'd2', label: 'Inrush 2 hari', fee: 4000 },
+            { id: 'd3', label: 'Inrush 3 hari', fee: 3000 }
+        ];
+
+        let current = null;
+        let lastOrder = null;
+        let museVals = ['', '', ''];
+        let waktuSel = null;
+
+        function show(view) {
+            ['form', 'missing', 'done'].forEach(v => $('view-' + v).classList.toggle('hidden', v !== view));
+        }
+
+        // ===== MUSE =====
+        function renderMuse() {
+            const box = $('muse-list');
+            box.innerHTML = '';
+            museVals.forEach((val, i) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2';
+                const inp = document.createElement('input');
+                inp.type = 'text';
+                inp.value = val;
+                inp.maxLength = 80;
+                inp.placeholder = i === 0 ? 'Contoh: Teetee Wanpichit' : 'Nama muse ' + (i + 1);
+                inp.className = 'flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500';
+                inp.addEventListener('input', () => { museVals[i] = inp.value; });
+                row.appendChild(inp);
+                if (i >= MUSE_BASE) {
+                    const tag = document.createElement('span');
+                    tag.className = 'flex-shrink-0 text-[11px] font-bold text-indigo-600';
+                    tag.textContent = '+' + fmtRp(MUSE_FEE);
+                    row.appendChild(tag);
+                    const del = document.createElement('button');
+                    del.type = 'button';
+                    del.textContent = '×';
+                    del.setAttribute('aria-label', 'Hapus muse ' + (i + 1));
+                    del.className = 'flex-shrink-0 w-9 h-9 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 font-black';
+                    del.addEventListener('click', () => removeMuse(i));
+                    row.appendChild(del);
+                }
+                box.appendChild(row);
+            });
+        }
+
+        function addMuse() {
+            if (museVals.length >= 20) return;
+            museVals.push('');
+            renderMuse();
+            updateTotal();
+            const inputs = $('muse-list').querySelectorAll('input');
+            if (inputs.length) inputs[inputs.length - 1].focus();
+        }
+
+        function removeMuse(i) {
+            if (i < MUSE_BASE) return;
+            museVals.splice(i, 1);
+            renderMuse();
+            updateTotal();
+        }
+
+        // ===== WAKTU =====
+        function renderWaktu() {
+            const box = $('waktu-list');
+            box.innerHTML = '';
+            WAKTU.forEach(w => {
+                const on = waktuSel === w.id;
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'p-3 rounded-2xl text-left border transition ' + (on
+                    ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
+                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100');
+                const t = document.createElement('p');
+                t.className = 'text-xs font-extrabold';
+                t.textContent = w.label;
+                const f = document.createElement('p');
+                f.className = 'text-[11px] font-bold mt-0.5 ' + (on ? 'text-indigo-100' : 'text-indigo-600');
+                f.textContent = '+' + fmtRp(w.fee);
+                b.appendChild(t);
+                b.appendChild(f);
+                b.addEventListener('click', () => {
+                    waktuSel = waktuSel === w.id ? null : w.id;
+                    renderWaktu();
+                    updateTotal();
+                });
+                box.appendChild(b);
+            });
+        }
+
+        // ===== HARGA =====
+        function calc() {
+            const museExtra = Math.max(0, museVals.length - MUSE_BASE);
+            const museFee = museExtra * MUSE_FEE;
+            const w = WAKTU.find(x => x.id === waktuSel) || null;
+            const waktuFee = w ? w.fee : 0;
+            return { museExtra, museFee, w, waktuFee, total: current.amount + museFee + waktuFee };
+        }
+
+        function updateTotal() {
+            if (!current) return;
+            const c = calc();
+            $('total').textContent = fmtRp(c.total) + (current.approx ? '+' : '');
+            $('total-note').classList.toggle('hidden', !current.approx);
+            const bd = $('breakdown');
+            bd.innerHTML = '';
+            const add = (k, v) => {
+                const row = document.createElement('div');
+                row.className = 'flex justify-between gap-3';
+                const a = document.createElement('span');
+                a.textContent = k;
+                const b = document.createElement('span');
+                b.textContent = v;
+                row.appendChild(a);
+                row.appendChild(b);
+                bd.appendChild(row);
+            };
+            add('Harga item', current.price);
+            if (c.museExtra > 0) add('Muse tambahan (' + c.museExtra + ' × ' + fmtRp(MUSE_FEE) + ')', '+' + fmtRp(c.museFee));
+            if (c.w) add(c.w.label, '+' + fmtRp(c.waktuFee));
+        }
+
+        function updateCount() {
+            $('detail-count').textContent = $('f-detail').value.length + ' / ' + DETAIL_MAX;
+        }
+
+        // ===== RENDER HALAMAN =====
+        function render() {
+            let id = '';
+            try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = ''; }
+            current = ITEMS[id] || null;
+            if (!current) { show('missing'); return; }
+            $('item-section').textContent = current.section;
+            $('item-label').textContent = current.label;
+            $('item-price').textContent = current.price;
+            $('f-jenis').value = current.section + ' — ' + current.label;
+            museVals = ['', '', ''];
+            waktuSel = null;
+            ['f-nama', 'f-wa', 'f-ukuran', 'f-theme', 'f-warna', 'f-detail'].forEach(k => { $(k).value = ''; });
+            $('form-error').classList.add('hidden');
+            renderMuse();
+            renderWaktu();
+            updateCount();
+            updateTotal();
+            show('form');
+            window.scrollTo(0, 0);
+        }
+
+        function showError(msg) {
+            const el = $('form-error');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ===== FIREBASE: kirim & simpan pesanan =====
+        function sendCloud(order) {
+            if (!cloudDb) return;
+            const data = JSON.parse(JSON.stringify(order));
+            delete data.cloudSaved;
+            data.status = data.status || 'baru';
+            cloudDb.collection('orders').doc(order.code).set(data, { merge: true })
+                .then(() => { order.cloudSaved = true; })
+                .catch(err => console.error('Gagal kirim pesanan ke owner', err));
+        }
+
+        function saveOrder(order) {
+            sendCloud(order);
+            try {
+                const list = JSON.parse(localStorage.getItem('trafstore_orders') || '[]');
+                const i = list.findIndex(o => o.code === order.code);
+                if (i >= 0) list[i] = order; else list.push(order);
+                localStorage.setItem('trafstore_orders', JSON.stringify(list));
+            } catch (e) { /* penyimpanan tidak tersedia */ }
+        }
+        // ===== AKHIR FIREBASE =====
+
+        function submitOrder() {
+            if (!current) return;
+            const nama = $('f-nama').value.trim();
+            const wa = $('f-wa').value.replace(/[\s-]/g, '');
+            const ukuran = $('f-ukuran').value.trim();
+            const theme = $('f-theme').value.trim();
+            const warna = $('f-warna').value.trim();
+            const detail = $('f-detail').value.trim().slice(0, DETAIL_MAX);
+            const museAll = museVals.map(v => v.trim());
+
+            if (!nama) return showError('Nama pemesan wajib diisi.');
+            if (!/^(\+?62|0)8\d{7,12}$/.test(wa)) return showError('Nomor WhatsApp belum benar. Contoh: 08123456789');
+            if (!ukuran) return showError('Ukuran wajib diisi. Contoh: 1:1');
+            if (!museAll.slice(0, MUSE_BASE).some(Boolean)) return showError('Isi minimal 1 nama muse.');
+            if (museAll.slice(MUSE_BASE).some(v => !v)) return showError('Kolom muse tambahan masih kosong. Isi atau hapus dengan tombol ×.');
+            if (!theme) return showError('Theme wajib diisi. Contoh: winter');
+            if (!warna) return showError('Warna wajib diisi. Contoh: merah / merah putih');
+
+            const c = calc();
+            const muse = museAll.filter(Boolean);
+            const waktuLabel = c.w ? c.w.label : '';
+
+            const noteLines = [
+                'Ukuran: ' + ukuran,
+                'Muse: ' + muse.join(', '),
+                'Theme: ' + theme,
+                'Warna: ' + warna,
+                'Waktu: ' + (waktuLabel || 'Normal')
+            ];
+            if (detail) noteLines.push('Detail: ' + detail);
+
+            lastOrder = {
+                code: 'TS-' + Date.now().toString(36).toUpperCase().slice(-6),
+                itemId: current.id,
+                item: current.label,
+                section: current.section,
+                price: current.price,
+                qty: 1,
+                total: c.total,
+                approx: current.approx,
+                nama, wa,
+                ukuran, muse, theme, warna,
+                waktu: waktuLabel,
+                waktuFee: c.waktuFee,
+                museExtra: c.museExtra,
+                museFee: c.museFee,
+                detail,
+                note: noteLines.join('\n'),
+                createdAt: new Date().toISOString()
+            };
+            lastOrder.adminText = 'Misi min, saya sudah buat pesanan *' + lastOrder.code + '*\n' +
+                current.section + ' - ' + current.label + '\n' +
+                'Atas nama ' + nama + '\n' +
+                noteLines.join('\n');
+
+            const rows = [
+                ['Item', current.section + ' — ' + current.label],
+                ['Nama', nama],
+                ['WhatsApp', wa],
+                ['Ukuran', ukuran],
+                ['Muse', muse.join(', ')],
+                ['Theme', theme],
+                ['Warna', warna],
+                ['Waktu', waktuLabel || 'Normal']
+            ];
+            if (detail) rows.push(['Detail', detail]);
+            rows.push(['Total', fmtRp(c.total) + (current.approx ? '+' : '')]);
+            showDone(lastOrder.code, rows);
+        }
+
+        function showDone(code, rows) {
+            saveOrder(lastOrder); // kirim ke Firebase begitu pesanan dibuat
+            $('done-code').textContent = code;
+            $('done-summary').innerHTML = '';
+            rows.forEach(([k, v]) => {
+                const row = document.createElement('div');
+                row.className = 'flex justify-between gap-3';
+                const a = document.createElement('span');
+                a.className = 'text-slate-500';
+                a.textContent = k;
+                const b = document.createElement('span');
+                b.className = 'font-bold text-right break-words min-w-0';
+                b.textContent = v;
+                row.appendChild(a);
+                row.appendChild(b);
+                $('done-summary').appendChild(row);
+            });
+            show('done');
+            window.scrollTo(0, 0);
+            openPay();
+        }
+
+        // ===== POP UP PEMBAYARAN =====
+        function openPay() {
+            if (!lastOrder) return;
+            $('pay-code').textContent = lastOrder.code;
+            $('pay-total').textContent = fmtRp(lastOrder.total) + (lastOrder.approx ? '+' : '');
+            $('pay-approx').classList.toggle('hidden', !lastOrder.approx);
+            const img = $('pay-qris');
+            img.classList.remove('hidden');
+            $('pay-qris-miss').classList.add('hidden');
+            img.onerror = () => {
+                img.classList.add('hidden');
+                $('pay-qris-miss').classList.remove('hidden');
+            };
+            img.src = QRIS_SRC;
+            const m = $('pay-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePay() {
+            const m = $('pay-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function contactAdmin() {
+            if (!lastOrder) return;
+            lastOrder.status = lastOrder.status || 'baru';
+            lastOrder.contactedAt = new Date().toISOString();
+            saveOrder(lastOrder); // update ke halaman owner
+            const detail = lastOrder.adminText.split('\n').slice(1).join('\n');
+            const text = 'Misi min, saya sudah buat pesanan *' + lastOrder.code + '*\n' +
+                detail + '\n' +
+                'Total: ' + fmtRp(lastOrder.total) + (lastOrder.approx ? '+' : '') + '\n\n' +
+                'Saya kirim bukti transfer di chat ini ya.';
+            window.open('https://wa.me/' + ADMIN_WA + '?text=' + encodeURIComponent(text), '_blank');
+        }
+
+        ['back-link', 'missing-back', 'done-back'].forEach(id => { $(id).href = STORE_URL; });
+        window.addEventListener('hashchange', render);
+        render();
+    </script>
+</body>
+</html>

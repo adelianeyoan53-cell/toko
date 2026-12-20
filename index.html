@@ -732,10 +732,14 @@ addGrouped('ap', 'Apprem', appremGroups);
         }
 
         const ORDER_PAGE = 'order.html';
+        const ORDER_DETAIL_PAGE = 'order-detail.html';
+        const DETAIL_SECTIONS = ['Editing', 'Wording', 'Setup Acc'];
         const ORDER_NEW_TAB = false;
 
         function goOrder(id) {
-            const url = `${ORDER_PAGE}#${id}`;
+            const item = ITEMS[id];
+            const page = item && DETAIL_SECTIONS.includes(item.section) ? ORDER_DETAIL_PAGE : ORDER_PAGE;
+            const url = `${page}#${id}`;
             if (ORDER_NEW_TAB) {
                 window.open(url, '_blank');
             } else {

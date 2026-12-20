@@ -438,7 +438,7 @@ addGrouped('ap', 'Apprem', appremGroups);
     <script>
         const STORE_URL = 'index.html';
         const ADMIN_WA = '6285167971251';
-        const QRIS_SRC = 'qris.png'; // ganti dengan nama/path gambar QRIS kamu
+        const QRIS_SRC = 'https://i.pinimg.com/736x/d4/3a/3a/d43a3a170ccf3a00f90555efd9d9fb73.jpg';
         const $ = (id) => document.getElementById(id);
         let current = null;
         let lastOrder = null;
@@ -482,11 +482,11 @@ addGrouped('ap', 'Apprem', appremGroups);
         }
 
         function sendCloud(order) {
-            if (!cloudDb || order.cloudSaved) return;
+            if (!cloudDb) return;
             const data = JSON.parse(JSON.stringify(order));
             delete data.cloudSaved;
-            data.status = 'baru';
-            cloudDb.collection('orders').doc(order.code).set(data)
+            data.status = data.status || 'baru';
+            cloudDb.collection('orders').doc(order.code).set(data, { merge: true })
                 .then(() => { order.cloudSaved = true; })
                 .catch(err => console.error('Gagal kirim pesanan ke owner', err));
         }
@@ -782,6 +782,7 @@ addGrouped('ap', 'Apprem', appremGroups);
         }
 
         function showDone(code, rows) {
+            saveOrder(lastOrder); // kirim ke Firebase begitu pesanan dibuat
             $('done-code').textContent = code;
             $('done-summary').innerHTML = '';
             rows.forEach(([k, v]) => {

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Owner - Trafalgar Store</title>
+    <meta name="claude:search" content="Dashboard owner Trafalgar Store dengan PIN. Owner melihat daftar pesanan pelanggan yang sudah menghubungi admin, mengubah status pesanan, dan membuka WhatsApp pelanggan. Tampilan biru gelap bersih.">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- GERBANG PIN -->
+    <section id="gate" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
+        <div class="w-full max-w-xs bg-white rounded-3xl shadow-2xl p-6 space-y-4 text-center">
+            <p class="text-3xl">🔒</p>
+            <h1 class="text-base font-extrabold">Halaman Owner</h1>
+            <p class="text-xs text-slate-500">Masukkan PIN untuk masuk</p>
+            <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"
+                   class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-center text-2xl tracking-[0.5em] font-black focus:outline-none focus:border-blue-500">
+            <p id="pin-err" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl">PIN salah. Akses ditolak.</p>
+            <button type="button" onclick="tryPin()" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-md transition">Masuk</button>
+            <a href="index.html" class="block text-[11px] font-semibold text-slate-400 hover:text-slate-600">← Kembali ke toko</a>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <div id="dash" class="hidden">
+        <header class="bg-slate-900 text-white sticky top-0 z-50 border-b border-slate-800 shadow-lg">
+            <div class="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+                <div>
+                    <h1 class="text-base font-extrabold tracking-wide">TRAFALGAR STORE</h1>
+                    <p class="text-[11px] text-blue-300 font-medium">Dashboard Owner</p>
+                </div>
+                <button type="button" onclick="logout()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold">Keluar</button>
+            </div>
+        </header>
+
+        <main class="max-w-2xl mx-auto px-4 py-6 pb-16 space-y-4">
+            <div class="grid grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-2xl border border-slate-200 p-3 text-center"><p class="text-[11px] font-bold text-slate-500">Baru</p><p id="st-baru" class="text-xl font-black text-blue-600">0</p></div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-3 text-center"><p class="text-[11px] font-bold text-slate-500">Diproses</p><p id="st-proses" class="text-xl font-black text-amber-600">0</p></div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-3 text-center"><p class="text-[11px] font-bold text-slate-500">Selesai</p><p id="st-selesai" class="text-xl font-black text-emerald-600">0</p></div>
+            </div>
+
+            <div class="flex gap-2">
+                <input id="search" type="text" placeholder="Cari kode, nama, atau item" oninput="renderOrders()" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold focus:outline-none focus:border-blue-500">
+                <select id="filter" onchange="renderOrders()" class="px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold focus:outline-none">
+                    <option value="all">Semua</option>
+                    <option value="baru">Baru</option>
+                    <option value="proses">Diproses</option>
+                    <option value="selesai">Selesai</option>
+                </select>
+            </div>
+
+            <div id="list" class="space-y-3"></div>
+            <p id="empty" class="hidden text-center text-xs text-slate-400 py-10">Belum ada pesanan yang masuk.</p>
+        </main>
+    </div>
+
+    <script>
+        const OWNER_PIN = '1111';
+        const KEY = 'trafstore_orders';
+        const $ = (id) => document.getElementById(id);
+        const fmtRp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+        const STATUS = { baru: 'Baru', proses: 'Diproses', selesai: 'Selesai' };
+        const STATUS_CLS = { baru: 'bg-blue-100 text-blue-700', proses: 'bg-amber-100 text-amber-700', selesai: 'bg-emerald-100 text-emerald-700' };
+
+        function isAuthed() {
+            try { return sessionStorage.getItem('trafstore_owner') === 'ok'; } catch (e) { return window.__ownerOk === true; }
+        }
+        function setAuthed(v) {
+            window.__ownerOk = v;
+            try { v ? sessionStorage.setItem('trafstore_owner', 'ok') : sessionStorage.removeItem('trafstore_owner'); } catch (e) {}
+        }
+
+        function tryPin() {
+            if ($('pin').value === OWNER_PIN) {
+                setAuthed(true);
+                $('pin-err').classList.add('hidden');
+                enter();
+            } else {
+                $('pin-err').classList.remove('hidden');
+                $('pin').value = '';
+                $('pin').focus();
+            }
+        }
+        function logout() {
+            setAuthed(false);
+            $('dash').classList.add('hidden');
+            $('gate').classList.remove('hidden');
+            $('pin').value = '';
+        }
+        function enter() {
+            if (!isAuthed()) return logout();
+            $('gate').classList.add('hidden');
+            $('dash').classList.remove('hidden');
+            renderOrders();
+        }
+        $('pin').addEventListener('keydown', e => { if (e.key === 'Enter') tryPin(); });
+
+        function load() {
+            try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; }
+        }
+        function save(list) {
+            try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+        }
+        function setStatus(code, st) {
+            const list = load();
+            const o = list.find(x => x.code === code);
+            if (o) { o.status = st; save(list); renderOrders(); }
+        }
+        function removeOrder(code) {
+            if (!window.__confirmDel || window.__confirmDel !== code) {
+                window.__confirmDel = code;
+                renderOrders();
+                return;
+            }
+            window.__confirmDel = null;
+            save(load().filter(x => x.code !== code));
+            renderOrders();
+        }
+
+        function el(tag, cls, text) {
+            const e = document.createElement(tag);
+            if (cls) e.className = cls;
+            if (text !== undefined) e.textContent = text;
+            return e;
+        }
+        function row(k, v) {
+            const r = el('div', 'flex justify-between gap-3');
+            r.appendChild(el('span', 'text-slate-500', k));
+            r.appendChild(el('span', 'font-bold text-right break-words min-w-0', v));
+            return r;
+        }
+        function waLink(wa) {
+            let n = String(wa || '').replace(/\D/g, '');
+            if (n.startsWith('0')) n = '62' + n.slice(1);
+            return 'https://wa.me/' + n;
+        }
+        const dotTime = (v) => (v || '').replace(':', '.');
+
+        function card(o) {
+            const st = o.status || 'baru';
+            const c = el('div', 'bg-white rounded-3xl border border-slate-200 shadow-sm p-4 space-y-3');
+
+            const head = el('div', 'flex items-start justify-between gap-2');
+            const left = el('div', 'min-w-0');
+            left.appendChild(el('p', 'text-base font-black tracking-widest text-blue-600', o.code));
+            left.appendChild(el('p', 'text-[11px] text-slate-400', new Date(o.contactedAt || o.createdAt).toLocaleString('id-ID')));
+            head.appendChild(left);
+            head.appendChild(el('span', 'flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] font-extrabold ' + STATUS_CLS[st], STATUS[st]));
+            c.appendChild(head);
+
+            const body = el('div', 'p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 font-medium');
+            const isJaseb = o.section === 'Jaseb';
+            body.appendChild(row('Item', (isJaseb ? 'Jaseb ' : '') + o.item));
+            if (isJaseb) {
+                body.appendChild(row('Nama list', o.namaList));
+                body.appendChild(row('Durasi', o.hari + ' hari × ' + o.sesi + ' sesi'));
+                (o.sesiTimes || []).forEach((t, i) => body.appendChild(row('Sesi ' + (i + 1), dotTime(t.start) + ' - ' + dotTime(t.end) + (t.inrush ? ' (Inrush)' : ''))));
+                body.appendChild(row('Add-on', (o.addons && o.addons.length) ? o.addons.join(', ') : 'Tidak ada'));
+            } else {
+                body.appendChild(row('Jumlah', o.qty + 'x'));
+                body.appendChild(row('Nama', o.nama));
+                if (o.note) body.appendChild(row('Catatan', o.note));
+            }
+            body.appendChild(row('WhatsApp', o.wa));
+            body.appendChild(row('Total', fmtRp(o.total) + (o.approx ? '+' : '')));
+            c.appendChild(body);
+
+            const acts = el('div', 'grid grid-cols-3 gap-2');
+            ['baru', 'proses', 'selesai'].forEach(s => {
+                const b = el('button', 'py-2 rounded-xl text-[11px] font-bold border transition ' + (st === s ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'), STATUS[s]);
+                b.type = 'button';
+                b.onclick = () => setStatus(o.code, s);
+                acts.appendChild(b);
+            });
+            c.appendChild(acts);
+
+            const acts2 = el('div', 'grid grid-cols-2 gap-2');
+            const wa = el('a', 'py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold text-center transition', 'Chat Pelanggan');
+            wa.href = waLink(o.wa);
+            wa.target = '_blank';
+            wa.rel = 'noopener';
+            acts2.appendChild(wa);
+            const del = el('button', 'py-2.5 rounded-xl text-xs font-bold border transition ' + (window.__confirmDel === o.code ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-rose-600 border-rose-200 hover:bg-rose-50'), window.__confirmDel === o.code ? 'Klik lagi untuk hapus' : 'Hapus');
+            del.type = 'button';
+            del.onclick = () => removeOrder(o.code);
+            acts2.appendChild(del);
+            c.appendChild(acts2);
+            return c;
+        }
+
+        function renderOrders() {
+            if (!isAuthed()) return;
+            const all = load().sort((a, b) => new Date(b.contactedAt || b.createdAt) - new Date(a.contactedAt || a.createdAt));
+            ['baru', 'proses', 'selesai'].forEach(s => { $('st-' + s).textContent = all.filter(o => (o.status || 'baru') === s).length; });
+            const q = $('search').value.trim().toLowerCase();
+            const f = $('filter').value;
+            const shown = all.filter(o => {
+                if (f !== 'all' && (o.status || 'baru') !== f) return false;
+                if (!q) return true;
+                return [o.code, o.nama, o.namaList, o.item, o.wa].some(v => String(v || '').toLowerCase().includes(q));
+            });
+            const list = $('list');
+            list.innerHTML = '';
+            shown.forEach(o => list.appendChild(card(o)));
+            $('empty').classList.toggle('hidden', shown.length > 0);
+        }
+
+        window.addEventListener('storage', renderOrders);
+        if (isAuthed()) enter();
+    </script>
+</body>
+</html>

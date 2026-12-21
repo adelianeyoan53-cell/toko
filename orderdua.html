@@ -78,14 +78,10 @@
                         <label for="jenis-pesanan" class="block text-sm font-semibold text-slate-700 mb-1.5">
                             Jenis pesanan
                         </label>
-                        <select id="jenis-pesanan" onchange="onCategoryChange()"
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition text-sm font-medium">
-                            <option value="Editing">Editing</option>
-                            <option value="Wording">Wording</option>
-                            <option value="Setup Acc">Setup Acc</option>
-                        </select>
+                        <input type="text" id="jenis-pesanan" readonly
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 outline-none text-sm font-semibold cursor-not-allowed">
                         <p class="text-[11px] text-blue-600 mt-1 flex items-center gap-1">
-                            <i class="fa-solid fa-check-circle"></i> Otomatis terpilih sesuai yang Anda pilih dari menu.
+                            <i class="fa-solid fa-lock text-[10px]"></i> Otomatis terisi sesuai yang Anda pilih dari menu dan tidak dapat diubah.
                         </p>
                     </div>
 
@@ -338,7 +334,7 @@
             document.getElementById("header-title").textContent = `${selectedPackage.category} - Detail Pesanan`;
             document.getElementById("badge-paket-terpilih").textContent = selectedPackage.name;
             document.getElementById("badge-harga-terpilih").textContent = formatRp(selectedPackage.price);
-            document.getElementById("jenis-pesanan").value = selectedPackage.category;
+            document.getElementById("jenis-pesanan").value = selectedPackage.name;
         }
 
         function onCategoryChange() {

@@ -633,8 +633,7 @@
                 createdAt: new Date().toISOString()
             };
 
-            saveOrder(lastOrder);
-            showToast(`Pesanan ${lastOrder.code} berhasil disimpan!`, "success");
+            showToast(`Kode ${lastOrder.code} dibuat. Bayar, lalu tekan Hubungi Admin.`, "info");
             openPay();
         }
 

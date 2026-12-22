@@ -736,8 +736,7 @@ return ITEMS;
                 createdAt: new Date().toISOString()
             };
 
-            sendCloud(lastOrder);
-            showToast(`Pesanan ${lastOrder.code} berhasil disimpan!`, "success");
+            showToast(`Kode ${lastOrder.code} dibuat. Bayar, lalu tekan Hubungi Admin.`, "info");
             openPay();
         }
 

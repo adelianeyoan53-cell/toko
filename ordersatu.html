@@ -605,7 +605,7 @@
             document.body.style.overflow = '';
         }
 
-        function contactAdmin() {
+function contactAdmin() {
             if (!lastOrder) return;
             lastOrder.status = lastOrder.status || 'baru';
             lastOrder.contactedAt = new Date().toISOString();
@@ -618,7 +618,7 @@
                 'Mulai: ' + lastOrder.mulai + '\n' +
                 'Total: ' + formatRp(lastOrder.total) + '\n\n' +
                 'Saya kirim list dan bukti transfer di chat ini ya.';
-            window.open('https://wa.me/' + ADMIN_WA + '?text=' + encodeURIComponent(text), '_blank');
+            window.open('https://wa.me/6283823941389?text=' + encodeURIComponent(text), '_blank');
         }
 
         // Handle Submit Pembayaran -> Simpan ke Firebase & Buka QRIS

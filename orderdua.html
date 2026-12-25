@@ -683,7 +683,7 @@ return ITEMS;
             m.classList.remove('flex');
             document.body.style.overflow = '';
         }
-
+        
         function contactAdmin() {
             if (!lastOrder) return;
             lastOrder.status = lastOrder.status || 'baru';
@@ -701,7 +701,7 @@ return ITEMS;
                 (lastOrder.note ? 'Detail lainnya: ' + lastOrder.note + '\n' : '') +
                 'Total: ' + formatRp(lastOrder.total) + '\n\n' +
                 'Saya kirim bukti transfer di chat ini ya.';
-            window.open('https://wa.me/' + ADMIN_WA + '?text=' + encodeURIComponent(text), '_blank');
+            window.open('https://wa.me/6283823941389?text=' + encodeURIComponent(text), '_blank');
         }
 
         // Submit Pesanan -> Simpan Firebase & Tampilkan QRIS
